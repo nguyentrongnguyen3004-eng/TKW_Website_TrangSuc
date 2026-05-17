@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Web Tổng Hợp</title>
+    <!-- Thư viện Bootstrap và Icon -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+
+        /* ---------- CHUNG & ĐỒNG BỘ TỪ LANDINGPAGE ---------- */
+        :root {
+            --accent: #22a43c;
+            --muted: #777;
+            --danger: #d10000;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff;
+            color: #111;
+        }
+
+        /* HEADER */
+        .top-header {
+            position: relative;
+            padding: 12px 40px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 26px;
+        }
+
+            .brand .sub {
+                font-style: italic;
+                color: gray;
+                font-weight: 400;
+                font-size: 16px;
+                margin-left: 8px;
+            }
+
+        .header-right {
+            position: absolute;
+            right: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-input {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            height: 24px;
+            overflow: hidden;
+        }
+
+            .search-input input {
+                border: 0;
+                font-size: 13px;
+                padding: 1px 6px;
+                width: 220px;
+                outline: none;
+                height: 100%;
+            }
+
+            .search-input button {
+                background: red;
+                color: #fff;
+                border: 0;
+                cursor: pointer;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0 6px;
+            }
+
+        .header-right .bi {
+            font-size: 22px;
+            cursor: pointer;
+            margin-left: 6px;
+            color: #222;
+        }
+
+        /* NAVBAR */
+        .main-nav {
+            border-bottom: 1px solid #ddd;
+            background: #fff;
+        }
+
+            .main-nav .nav-link {
+                text-transform: uppercase;
+                font-weight: 700;
+                color: #222 !important;
+                padding: 16px 12px;
+            }
+
+                
+                /* Màu hover cho mục con */
+                .main-nav .nav-link:hover,
+                .main-nav .nav-item:hover > .nav-link {
+                    color: #f7c948 !important; /* vàng */
+                }
+
+        .dropdown-menu .dropdown-item {
+            font-weight: 600;
+        }
+
+            .dropdown-menu .dropdown-item:hover {
+                background-color: #f7c948;
+                color: #000 !important;
+            }
+
+        /* Khi hover vào mục cha, tự mở menu con */
+        .hover-dropdown:hover .dropdown-menu {
+            display: block;
+            margin-top: 0;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Hiệu ứng mượt khi sổ xuống */
+        .dropdown-menu {
+            display: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Khi hover, chữ menu cha đổi màu vàng */
+        .hover-dropdown:hover > a.nav-link {
+            color: #f7c948 !important;
+        }
+
+        .label-hot {
+            display: inline-block;
+            background: #ffeb3b;
+            color: #d32f2f;
+            font-weight: 800;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid #ddd;
+            padding: 40px 50px;
+            background: #fff;
+            color: #111;
+        }
+
+        .footer-logo {
+            width: 100px;
+            margin-bottom: 10px;
+        }
+
+        .footer-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .social a {
+            display: inline-block;
+            width: 34px;
+            height: 34px;
+            border: 1px solid #111;
+            text-align: center;
+            line-height: 34px;
+            border-radius: 6px;
+            margin-right: 8px;
+            color: #111;
+        }
+
+        /* CONTACT ICON */
+        .contact-icon {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #f61111;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 9999;
+        }
+
+        /* --- CONTENT RIÊNG TRANG THÔNG TIN (TỐI GIẢN) --- */
+
+
+        .section-title {
+            font-weight: 700;
+            margin: 0; /* Xóa margin cũ */
+            font-size: 22px;
+            padding: 40px;
+            /* Đã xóa CSS tạo gạch ngang tự động */
+        }
+
+        /* ===== SECTION TITLE MỚI CÓ GẠCH HAI BÊN ===== */
+        .section-title-lined {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            font-weight: 700;
+            font-size: 24px; /* Tăng kích thước chữ cho nổi bật */
+            color: #111;
+            padding: 40px 0;
+            margin: 0; /* Đặt margin 0 để kiểm soát khoảng cách */
+        }
+
+            /* Pseudo-element để tạo gạch ngang */
+            .section-title-lined::before,
+            .section-title-lined::after {
+                content: '';
+                flex: 1; /* Cho phép gạch ngang lấp đầy không gian trống */
+                border-bottom: 1px solid #ccc;
+                margin: 0 10px; /* Khoảng cách giữa gạch và chữ */
+            }
+
+        .article-card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+            padding: 10px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .image-container {
+            height: 150px;
+            overflow: hidden;
+            border-radius: 6px;
+        }
+
+        .article-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .article-title {
+            font-weight: 600;
+            font-size: 15px;
+            color: #111;
+            min-height: 40px;
+            line-height: 1.3;
+            margin-bottom: 4px;
+        }
+
+        .article-date {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        /* Sidebar (Danh mục) */
+        .sidebar-section {
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+            .sidebar-section .section-title {
+                font-size: 20px;
+                border-bottom: 2px solid var(--danger);
+                padding-bottom: 8px;
+                margin-bottom: 15px !important;
+                text-align: left;
+            }
+
+        .category-list a {
+            display: block;
+            padding: 8px 0;
+            color: #111;
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px dotted #eee;
+        }
+
+        .category-list .active-link {
+            color: var(--danger);
+            font-weight: 700;
+        }
+
+        /* Ẩn/Hiện nội dung */
+        .hidden {
+            display: none !important;
+        }
+
+        /* --- STYLE CHO KHỐI BÀI VIẾT LIÊN QUAN (MỚI) --- */
+        .related-posts-container {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .related-posts-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .related-item {
+            margin-bottom: 20px;
+        }
+
+            .related-item a {
+                display: block;
+                text-decoration: none;
+                color: #111;
+            }
+
+        .related-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #111;
+            line-height: 1.3;
+        }
+
+        .related-excerpt {
+            margin: 8px 0 0 15px; /* Dịch sang phải 15px */
+            padding-left: 15px; /* Padding để tạo khoảng cách giữa thanh đỏ và chữ */
+            border-left: 4px solid red; /* Thanh dọc màu đỏ */
+            font-size: 14px;
+            color: #555;
+            line-height: 1.4;
+            display: block; /* Đảm bảo padding và border hoạt động */
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="top-header">
+        <div class="brand">HNN2T<span class="sub">Jewelry store</span></div>
+
+        <div class="header-right">
+            
+            <a href="../Lienhe/taikhoan .html"><i class="bi bi-person-circle" title="Đăng nhập"></i></a>
+            <i class="bi bi-bag" title="Giỏ hàng"></i>
+        </div>
+    </header>
+
+    <!-- ===== NAVBAR MENU GIỮA ===== -->
+    <nav class="main-nav navbar navbar-expand-lg">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
+                <span class="navbar-toggler-icon"><i class="bi bi-list"></i></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-center" id="mainMenu">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../1.Landingpage/landingpage.html">Trang chủ</a>
+                    </li>
+
+                    <!-- ===== MỤC BỘ SƯU TẬP CÓ MENU CON ===== -->
+                    <li class="nav-item dropdown hover-dropdown">
+                        <a class="nav-link dropdown-toggle" href="../Bosuutap/bosuutap.html" id="bosuutapDropdown">
+                            Bộ sưu tập
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="bosuutapDropdown">
+                            <li><a class="dropdown-item" href="../Bosuutap/VÒNG-LẮC.html">VÒNG LẮC</a></li>
+                            <li><a class="dropdown-item" href="../Bosuutap/NHẪN.html">NHẪN</a></li>
+                            <li><a class="dropdown-item" href="../Bosuutap/DÂY CHUYỀN.html">DÂY CHUYỀN</a></li>
+                            <li><a class="dropdown-item" href="../Bosuutap/BÔNG TAI.html">BÔNG TAI</a></li>
+                            <li><a class="dropdown-item" href="../Bosuutap/CHARM PANDORA.html">CHARM PANDORA</a></li>
+                            <li><a class="dropdown-item" href="../Bosuutap/KHUYÊN XỎ.html">KHUYÊN XỎ</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Ưu đãi <span class="label-hot">HOT</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../Thongtin/thongtin.html">Thông tin</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../Tintuc/Main - TinTuc/TinTuc.html">Tin tức</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../Lienhe/lienhe.html">Liên hệ</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== BANNER SLIDER (Đồng bộ từ Landingpage.html) ===== -->
+
+    <div id="banner" class="carousel slide">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#banner" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#banner" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#banner" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item">
+                <img src="Banner-San-pham-moi-nhat-PC-chung.jpg" alt="Ảnh 1 " class="d-block w-100">
+            </div>
+            <div class="carousel-item  active">
+                <img src="sub_newth8_pc.jpg" class="d-block w-100" alt="Ảnh2 ">
+            </div>
+            <div class="carousel-item">
+                <img src="Banner-Top-san-pham-yeu-thich-PC.jpg" class="d-block w-100" alt="Ảnh3 ">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#banner" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#banner" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <!-- ===== NỘI DUNG CHÍNH (Đã Tối Giản) ===== -->
+    <div class="container my-5">
+        <div class="row">
+
+            <!-- Khu vực Nội dung chính -->
+            <div class="col-lg-8 main-content" id="main-content-area">
+
+                <div id="phong-thuy" class="content-section">
+                    <h1 class="mb-4 section-title-lined">PHONG THỦY</h1>
+                    <div class="row row-cols-1 row-cols-md-2 g-4">
+                        <div class="col">
+                            <div class="article-card">
+                                <div class="image-container"><img src="tuvi.jpg" class="card-img-top" alt="Xem tử vi 2025 Ất Tỵ"></div>
+                                <div class="card-body p-0 pt-2"><p class="article-title">Xem tử vi 2025 Ất Tỵ của 12 con giáp đầy đủ & chi tiết</p><p class="article-date">1/11/2025</p></div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="article-card">
+                                <div class="image-container"><img src="movang.jpg" class="card-img-top" alt="Giải mã nằm mơ thấy vàng"></div>
+                                <div class="card-body p-0 pt-2"><p class="article-title">Giải mã nằm mơ thấy vàng là điềm báo gì? Tốt hay xấu?</p><p class="article-date">1/11/2025</p></div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="article-card">
+                                <div class="image-container"><img src="nam1995.jpg" class="card-img-top" alt="Nam 1995 lấy vợ tuổi gì"></div>
+                                <div class="card-body p-0 pt-2"><p class="article-title">Nam 1995 lấy vợ tuổi gì hợp nhất? Tuổi Hợi cưới năm nào tốt?</p><p class="article-date">1/11/2025</p></div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="article-card">
+                                <div class="image-container"><img src="1985.jpg" class="card-img-top" alt="Sinh năm 1985 lấy vợ tuổi nào"></div>
+                                <div class="card-body p-0 pt-2"><p class="article-title">Sinh năm 1985 lấy vợ tuổi nào thì hợp để giàu sang phú quý?</p><p class="article-date">1/11/2025</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="trang-suc" class="content-section hidden">
+                    <h1 class="mb-4 section-title">--- TRANG SỨC & CUỘC SỐNG ---</h1>
+                    <div class="row row-cols-1 row-cols-md-2 g-4">
+                        <div class="col">
+                            <div class="article-card">
+                                <div class="image-container"><img src="NhanNam.jpg" class="card-img-top" alt="Cách đeo nhẫn nam"></div>
+                                <div class="card-body p-0 pt-2"><p class="article-title">5 cách đeo nhẫn đẹp cho nam giúp thăng phong cách và lịch lãm</p><p class="article-date">1/11/2025</p></div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="article-card">
+                                <div class="image-container"><img src="HotXoan.jpg" class="card-img-top" alt="Nhẫn nam hột xoàn"></div>
+                                <div class="card-body p-0 pt-2"><p class="article-title">Top 10 mẫu nhẫn hột xoàn nam đẹp sang trọng, đẳng cấp</p><p class="article-date">1/11/2025</p></div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="article-card">
+                                <div class="image-container"><img src="BongTai.jpg" class="card-img-top" alt="Mẫu bông tai đẹp"></div>
+                                <div class="card-body p-0 pt-2"><p class="article-title">10 mẫu vỏ bông tai hột xoàn đẹp | Mẹo chọn vỏ bông tai hột xoàn</p><p class="article-date">1/11/2025</p></div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="article-card">
+                                <div class="image-container"><img src="Transuc.jpg" class="card-img-top" alt="Phụ kiện trang sức"></div>
+                                <div class="card-body p-0 pt-2"><p class="article-title">Top các mẫu phụ kiện trang sức, set phụ kiện hot hit nhất 2025</p><p class="article-date">1/11/2025</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CÁC KHỐI DANH MỤC KHÁC -->
+                <div id="cam-nang-cuoi-hoi" class="content-section hidden">
+                    <h1 class="mb-4 section-title">--- CẨM NANG CƯỚI HỎI ---</h1>
+                    <p class="text-muted">Nội dung cẩm nang cưới hỏi...</p>
+                </div>
+                <div id="gia-vang" class="content-section hidden">
+                    <h1 class="mb-4 section-title">--- THÔNG TIN GIÁ VÀNG ---</h1>
+                    <p class="text-muted">Nội dung thông tin giá vàng...</p>
+                </div>
+                <div id="xu-huong" class="content-section hidden">
+                    <h1 class="mb-4 section-title">--- XU HƯỚNG ---</h1>
+                    <p class="text-muted">Nội dung xu hướng...</p>
+                </div>
+
+
+                <!-- ===== PHẦN BÀI VIẾT LIÊN QUAN (MỚI) ===== -->
+                <div class="related-posts-container">
+                    <h3 class="related-title text-center mb-4">BÀI VIẾT LIÊN QUAN</h3>
+                    <ul class="related-posts-list">
+                        <!-- Bài 1 -->
+                        <li class="related-item">
+                            <a href="#">
+                                <div class="related-title">Giải mã nằm mơ thấy vàng là điềm báo gì? Tốt hay xấu?</div>
+                                <div class="related-excerpt">Giấc mơ thấy vàng có thể là điềm lành, báo hiệu tài lộc hoặc là lời cảnh báo về những rắc rối tiềm ẩn...</div>
+                            </a>
+                        </li>
+                        <!-- Bài 2 -->
+                        <li class="related-item">
+                            <a href="#">
+                                <div class="related-title">Nam 1995 lấy vợ tuổi gì hợp nhất? Tuổi Hợi cưới năm nào tốt?</div>
+                                <div class="related-excerpt">Việc xem tuổi hợp hôn nhân là phong tục truyền thống giúp các cặp đôi có cuộc sống hòa hợp, hạnh phúc và làm ăn phát đạt...</div>
+                            </a>
+                        </li>
+                        <!-- Bài 3 -->
+                        <li class="related-item">
+                            <a href="#">
+                                <div class="related-title">Sinh năm 1985 lấy vợ tuổi nào thì hợp để giàu sang phú quý?</div>
+                                <div class="related-excerpt">Người sinh năm 1985 hợp với tuổi nào trong hôn nhân? Bài viết này sẽ phân tích chi tiết về các tuổi đại kỵ và đại hợp...</div>
+                            </a>
+                        </li>
+                        <!-- Bài 4 -->
+                        <li class="related-item">
+                            <a href="#">
+                                <div class="related-title">Top 10 mẫu nhẫn hột xoàn nam đẹp sang trọng, đẳng cấp</div>
+                                <div class="related-excerpt">Nhẫn hột xoàn là biểu tượng của quyền lực và sự giàu có. Khám phá các thiết kế nhẫn nam kim cương thời thượng nhất...</div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- ===== KẾT THÚC PHẦN BÀI VIẾT LIÊN QUAN ===== -->
+
+
+            </div>
+
+            <!-- Sidebar (Danh mục) -->
+            <div class="col-lg-4 sidebar">
+
+                <div class="sidebar-section category-section">
+                    <h2 class="section-title">Danh Mục</h2>
+                    <ul class="list-unstyled category-list">
+                        <li id="item-trang-suc"><a href="#" onclick="showSection('trang-suc', this)">Trang sức & cuộc sống</a></li>
+                        <li class="active-item" id="item-phong-thuy"><a href="#" onclick="showSection('phong-thuy', this)" class="active-link">Phong thủy</a></li>
+                        <li><a href="#" onclick="showSection('cam-nang-cuoi-hoi', this)">Cẩm nang cưới hỏi</a></li>
+                        <li><a href="#" onclick="showSection('gia-vang', this)">Thông tin giá vàng</a></li>
+                        <li><a href="#" onclick="showSection('xu-huong', this)">Xu hướng</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ICON LIÊN HỆ -->
+    <!-- Menu liên hệ bị ẩn đi trong bản tối giản để giữ code gọn -->
+    <div class="contact-icon" id="contactIcon">&#9742</div>
+
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-3">
+                    <img src="unnamed (1).jpg" alt="logo" class="footer-logo">
+                    <p>📞 0368.860.660 (chính)</p>
+                    <p>📞 0388.468.620 (phụ)</p>
+                    <p>📧 Tkw-nhom4@gmail.com</p>
+                    <p>📍 140 Lê Trọng Tấn, Tây Thạnh, Tân Phú, Thành phố Hồ Chí Minh 700000, Việt Nam</p>
+                    <p>🕒 Thứ 2 - CN: 8h00 - 24h00</p>
+
+                    <div class="social mt-2">
+                        <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" title="TikTok"><i class="bi bi-tiktok"></i></a>
+                        <a href="#" title="YouTube"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2">
+                    <div class="footer-title">DỊCH VỤ KHÁCH HÀNG</div>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Điều khoản và điều kiện</a></li>
+                        <li><a href="#">Chính sách trả hàng</a></li>
+                        <li><a href="#">Chính sách giao hàng</a></li>
+                        <li><a href="#">Quyền riêng tư</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2">
+                    <div class="footer-title">CẨM NANG SỬ DỤNG</div>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Tại sao chọn bạc cao cấp?</a></li>
+                        <li><a href="#">Cách làm trắng bạc</a></li>
+                        <li><a href="#">Phân biệt S925, S999</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2">
+                    <div class="footer-title">THÔNG TIN CHUNG</div>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Tin trang sức</a></li>
+                        <li><a href="#">Quyền lợi thành viên</a></li>
+                        <li><a href="#">Liên hệ</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3">
+                    <div class="footer-title">Ý KIẾN ĐÓNG GÓP</div>
+                    <p>HNN2T luôn mong nhận ý kiến đóng góp để nâng cấp dịch vụ và sản phẩm.</p>
+                    <button class="btn btn-outline-dark btn-sm">GỬI Ý KIẾN</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // Hàm hiển thị danh mục (Đã tối giản)
+        function showSection(sectionId, clickedLink) {
+            // 1. Ẩn tất cả các phần nội dung
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // 2. Hiện phần nội dung chính được chọn
+            document.getElementById(sectionId).classList.remove('hidden');
+
+            // 3. Cập nhật trạng thái active trong Danh mục
+            document.querySelectorAll('.category-list a').forEach(link => {
+                link.classList.remove('active-link');
+            });
+            clickedLink.classList.add('active-link');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mặc định hiển thị Phong thủy khi tải trang
+            document.querySelectorAll('.content-section').forEach(section => {
+                if (section.id !== 'phong-thuy') {
+                    section.classList.add('hidden');
+                }
+            });
+        });
+
+        // JS cho icon liên hệ nổi (Đã lược bỏ nội dung menu để code gọn hơn)
+        const contactIcon = document.getElementById("contactIcon");
+        // Kiểm tra contactIcon để tránh lỗi nếu các khối menu liên hệ bị lược bỏ
+        if (contactIcon) {
+            contactIcon.onclick = () => { /* Logic cơ bản */ };
+            document.addEventListener("click", (e) => { /* Logic cơ bản */ });
+        }
+
+        function openFacebook() {
+            window.open("https://www.facebook.com/share/17o4VynWAo/?mibextid=wwXIfr", "_blank");
+        }
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

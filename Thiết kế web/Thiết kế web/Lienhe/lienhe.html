@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ nhanh</title>
+    <!-- Bootstrap CSS + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        /* ---------- CHUNG - ĐỒNG BỘ TỪ LANDINGPAGE ---------- */
+        :root {
+            --accent: #22a43c;
+            --muted: #777;
+            --danger: #d10000;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff;
+            color: #111;
+        }
+
+        /* ---------- HEADER TRÊN (logo giữa, tìm kiếm + icon phải) ---------- */
+        .top-header {
+            position: relative;
+            padding: 12px 40px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+
+            .brand .sub {
+                font-style: italic;
+                color: gray;
+                font-weight: 400;
+                font-size: 16px;
+                margin-left: 8px;
+            }
+
+        /* area chứa search + icons đặt chế độ absolute để hiển thị ở bên phải */
+        .header-right {
+            position: absolute;
+            right: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-input {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            overflow: hidden;
+            /* Đảm bảo chiều cao tối thiểu cho toàn bộ khung tìm kiếm */
+            height: 24px;
+        }
+
+            .search-input input {
+                border: 0;
+                font-size: 13px; /* Giảm cỡ chữ */
+                /* Giữ padding nhỏ để chữ không chạm viền */
+                padding: 1px 6px;
+                width: 220px;
+                outline: none;
+                /* Chiều cao tối đa bằng khung cha */
+                height: 100%;
+            }
+
+            .search-input button {
+                background: red;
+                color: #fff;
+                border: 0;
+                cursor: pointer;
+                /* Chiều cao tối đa bằng khung cha */
+                height: 100%;
+                /* Dùng flex để căn giữa icon */
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0 6px;
+            }
+
+                /* Điều chỉnh kích thước icon */
+                .search-input button .bi {
+                    font-size: 14px;
+                    margin: 0;
+                    display: block;
+                }
+
+
+        .header-right .bi {
+            font-size: 22px; /* Đã đặt lại kích thước icon ở đây */
+            cursor: pointer;
+            margin-left: 6px;
+            color: #222;
+        }
+
+        /* ---------- NAVBAR (menu) ---------- */
+        /* NAVBAR */
+        .main-nav {
+            border-bottom: 1px solid #ddd;
+            background: #fff;
+        }
+
+            .main-nav .nav-link {
+                text-transform: uppercase;
+                font-weight: 700;
+                color: #222 !important;
+                padding: 16px 12px;
+            }
+
+
+                /* Màu hover cho mục con */
+                .main-nav .nav-link:hover,
+                .main-nav .nav-item:hover > .nav-link {
+                    color: #f7c948 !important; /* vàng */
+                }
+
+        .dropdown-menu .dropdown-item {
+            font-weight: 600;
+        }
+
+            .dropdown-menu .dropdown-item:hover {
+                background-color: #f7c948;
+                color: #000 !important;
+            }
+
+        /* Khi hover vào mục cha, tự mở menu con */
+        .hover-dropdown:hover .dropdown-menu {
+            display: block;
+            margin-top: 0;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Hiệu ứng mượt khi sổ xuống */
+        .dropdown-menu {
+            display: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Khi hover, chữ menu cha đổi màu vàng */
+        .hover-dropdown:hover > a.nav-link {
+            color: #f7c948 !important;
+        }
+
+        .label-hot {
+            display: inline-block;
+            background: #ffeb3b;
+            color: #d32f2f;
+            font-weight: 800;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+      
+        /* ---------- FOOTER ---------- */
+        footer {
+            border-top: 1px solid #ddd;
+            padding: 40px 50px;
+            background: #fff;
+            color: #111;
+        }
+
+        .footer-logo {
+            width: 100px;
+            margin-bottom: 10px;
+        }
+
+        .footer-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .footer a {
+            color: #111;
+            text-decoration: none;
+        }
+
+            .footer a:hover {
+                text-decoration: underline;
+            }
+
+        .social a {
+            display: inline-block;
+            width: 34px;
+            height: 34px;
+            border: 1px solid #111;
+            text-align: center;
+            line-height: 34px;
+            border-radius: 6px;
+            margin-right: 8px;
+            color: #111;
+        }
+
+
+        /* ===== ICON NỔI VÀ MENU LIÊN HỆ ĐỒNG BỘ ===== */
+        .contact-icon {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #f61111;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            z-index: 9999;
+        }
+
+            .contact-icon:hover {
+                transform: scale(1.1);
+                background-color: #d01212;
+            }
+
+        /* ===== KHUNG LIÊN HỆ ===== */
+        .contact-menu {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            padding: 15px;
+            width: 260px;
+            display: none;
+            animation: slideUp 0.3s ease;
+            z-index: 9998;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .contact-menu button {
+            width: 100%;
+            margin: 6px 0;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #d01212;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+            .contact-menu button:hover {
+                background: #d01212;
+            }
+
+        /* ===== KHUNG THÔNG TIN (Dùng cho cả form input) ===== */
+        .contact-info {
+            display: none;
+            margin-top: 10px;
+            background: #f1f5ff;
+            border-radius: 10px;
+            padding: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .contact-info p {
+            margin: 6px 0;
+            font-size: 14px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .send-btn {
+            background: #d01212;
+            color: white;
+            border: none;
+            padding: 8px 0;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* ---------- SECTION TITLE - ĐỒNG BỘ ---------- */
+      
+        .section-title {
+            font-weight: 700;
+            margin: 0; /* Xóa margin cũ */
+            font-size: 22px;
+            padding: 40px;
+            /* Đã xóa CSS tạo gạch ngang tự động */
+        }
+
+        /* ===== SECTION TITLE MỚI CÓ GẠCH HAI BÊN ===== */
+        .section-title-lined {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            font-weight: 700;
+            font-size: 24px; /* Tăng kích thước chữ cho nổi bật */
+            color: #111;
+            padding: 40px 0;
+            margin: 0; /* Đặt margin 0 để kiểm soát khoảng cách */
+        }
+
+            /* Pseudo-element để tạo gạch ngang */
+            .section-title-lined::before,
+            .section-title-lined::after {
+                content: '';
+                flex: 1; /* Cho phép gạch ngang lấp đầy không gian trống */
+                border-bottom: 1px solid #ccc;
+                margin: 0 10px; /* Khoảng cách giữa gạch và chữ */
+            }
+        /* ---------- NỘI DUNG TRANG LIÊN HỆ RIÊNG ---------- */
+        .contact-container {
+            /* Vùng chứa chính thay vì chỉ dùng .container mặc định */
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 15px;
+        }
+
+        .store {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            padding: 15px; /* Thêm padding để tạo khoảng cách */
+            border: 1px solid #eee; /* Khung viền nhẹ nhàng */
+            border-radius: 10px; /* Bo góc nhẹ */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05); /* Bóng đổ nhẹ */
+        }
+
+            .store img {
+                width: 240px;
+                height: 160px;
+                border-radius: 8px;
+                object-fit: cover;
+                flex-shrink: 0;
+            }
+
+        .store-info {
+            flex: 1;
+            min-width: 260px;
+            font-size: 14px; /* Giảm cỡ chữ để nhất quán */
+        }
+
+            .store-info p {
+                margin: 6px 0;
+                line-height: 1.5;
+            }
+
+        @media (max-width: 768px) {
+            .store {
+                /* Đảm bảo hình ảnh và nội dung xếp chồng trên di động */
+                flex-direction: column;
+            }
+
+                .store img {
+                    width: 100%;
+                    height: 200px;
+                }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER TRÊN: LOGO GIỮA + SEARCH + ICONS (Đồng bộ từ Landingpage.html) ===== -->
+    <header class="top-header">
+        <div class="brand">HNN2T<span class="sub">Jewelry store</span></div>
+
+        <div class="header-right">
+            <!-- Thêm search input -->
+          
+            <a href="../Lienhe/taikhoan .html"><i class="bi bi-person-circle" title="Đăng nhập"></i></a>
+            <i class="bi bi-bag" title="Giỏ hàng"></i>
+        </div>
+    </header>
+
+    <!-- ===== NAVBAR MENU GIỮA ===== -->
+    <nav class="main-nav navbar navbar-expand-lg">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
+                <span class="navbar-toggler-icon"><i class="bi bi-list"></i></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-center" id="mainMenu">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../1.Landingpage/landingpage.html">Trang chủ</a>
+                    </li>
+
+                    <!-- ===== MỤC BỘ SƯU TẬP CÓ MENU CON ===== -->
+                    <li class="nav-item dropdown hover-dropdown">
+                        <a class="nav-link dropdown-toggle" href="../Bosuutap/bosuutap.html" id="bosuutapDropdown">
+                            Bộ sưu tập
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="bosuutapDropdown">
+                            <li><a class="dropdown-item" href="../Bosuutap/VÒNG-LẮC.html">VÒNG LẮC</a></li>
+                            <li><a class="dropdown-item" href="../Bosuutap/NHẪN.html">NHẪN</a></li>
+                            <li><a class="dropdown-item" href="../Bosuutap/DÂY CHUYỀN.html">DÂY CHUYỀN</a></li>
+                            <li><a class="dropdown-item" href="../Bosuutap/BÔNG TAI.html">BÔNG TAI</a></li>
+                            <li><a class="dropdown-item" href="../Bosuutap/CHARM PANDORA.html">CHARM PANDORA</a></li>
+                            <li><a class="dropdown-item" href="../Bosuutap/KHUYÊN XỎ.html">KHUYÊN XỎ</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Ưu đãi <span class="label-hot">HOT</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../Thongtin/thongtin.html">Thông tin</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../Tintuc/Main - TinTuc/TinTuc.html">Tin tức</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../Lienhe/lienhe.html">Liên hệ</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- ===== BANNER SLIDER (Đồng bộ từ Landingpage.html) ===== -->
+
+    <div id="banner" class="carousel slide">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#banner" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#banner" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#banner" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item">
+                <img src="Banner-San-pham-moi-nhat-PC-chung.jpg" alt="Ảnh 1 " class="d-block w-100">
+            </div>
+            <div class="carousel-item  active">
+                <img src="sub_newth8_pc.jpg" class="d-block w-100" alt="Ảnh2 ">
+            </div>
+            <div class="carousel-item">
+                <img src="Banner-Top-san-pham-yeu-thich-PC.jpg" class="d-block w-100" alt="Ảnh3 ">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#banner" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#banner" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <!-- ===== NỘI DUNG LIÊN HỆ ===== -->
+    <div class="container contact-container">
+        <!-- Áp dụng định dạng tiêu đề từ Landingpage -->
+        <h3 class="section-title-lined">HỆ THỐNG CỬA HÀNG</h3>
+
+        <div class="row">
+            <div class="col-12 col-md-12">
+                <div class="store">
+                    <img src="store1.jpg" alt="Chi nhánh 1">
+                    <div class="store-info">
+                        <p><strong>Chi Nhánh:</strong> 160 Âu Cơ, P.9, Q.Tân Bình, TP.HCM</p>
+                        <p><strong>ĐT:</strong> 1900.6771</p>
+                        <p><strong>Mail:</strong> lienhe@trangsucdep1.com</p>
+                        <p><strong>Sản phẩm nổi bật:</strong> Nhẫn cưới, Nhẫn cầu hôn, Quà tặng nhẫn kim cương, vàng các loại,…</p>
+                        <a href="https://maps.app.goo.gl/example1" target="_blank" class="map-link">Xem bản đồ <i class="bi bi-geo-alt-fill"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-12">
+                <div class="store">
+                    <img src="store2.jpg" alt="Chi nhánh 2">
+                    <div class="store-info">
+                        <p><strong>Chi Nhánh:</strong> 199 Âu Cơ, P.5, Q.11, TP.HCM </p>
+                        <p><strong>ĐT:</strong> 1900.6772</p>
+                        <p><strong>Mail:</strong> lienhe@trangsucdep2.com</p>
+                        <p><strong>Sản phẩm nổi bật:</strong> Các dây chuyền theo trends, lắc tay, lắc chân,…</p>
+                        <a href="https://maps.app.goo.gl/example2" target="_blank" class="map-link">Xem bản đồ <i class="bi bi-geo-alt-fill"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-12">
+                <div class="store">
+                    <img src="store3.jpg" alt="Chi nhánh 3">
+                    <div class="store-info">
+                        <p><strong>Chi Nhánh:</strong> 190D Trần Quang Khải, P.Tân Định, Q.1, TP.HCM </p>
+                        <p><strong>ĐT:</strong> 1900.6773</p>
+                        <p><strong>Mail:</strong> lienhe@trangsucdep3.com</p>
+                        <p><strong>Sản phẩm nổi bật:</strong> Trang sức cưới, các gói sản phẩm trang sức phục vụ cho tiệc, đám cưới,…</p>
+                        <a href="https://maps.app.goo.gl/example3" target="_blank" class="map-link">Xem bản đồ <i class="bi bi-geo-alt-fill"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FORM LIÊN HỆ ĐƠN GIẢN (ĐÃ XÓA) -->
+        <!-- Khu vực này đã được xóa theo yêu cầu -->
+        <!-- <h3 class="section-title mt-5">--- GỬI THẮC MẮC CHO CHÚNG TÔI ---</h3>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <form class="p-4 border rounded-lg shadow-sm">
+                    <div class="mb-3">
+                        <input type="text" class="form-control" placeholder="Họ và tên của bạn" required>
+                    </div>
+                    <div class="mb-3">
+                        <input type="email" class="form-control" placeholder="Email (Ví dụ: abc@gmail.com)" required>
+                    </div>
+                    <div class="mb-3">
+                        <input type="tel" class="form-control" placeholder="Số điện thoại" required>
+                    </div>
+                    <div class="mb-3">
+                        <textarea class="form-control" rows="4" placeholder="Nội dung thắc mắc / Yêu cầu tư vấn" required></textarea>
+                    </div>
+                    <button type="submit" class="send-btn">Gửi Liên Hệ</button>
+                </form>
+            </div>
+        </div> -->
+
+    </div>
+
+    <!-- ICON LIÊN HỆ -->
+    <div class="contact-icon" id="contactIcon">&#9742</div>
+
+    <!-- MENU LIÊN HỆ -->
+    <div class="contact-menu" id="contactMenu">
+        <button onclick="openFacebook()">Facebook</button>
+        <button onclick="showInfo('zalo')">Zalo</button>
+        <button onclick="showInfo('call')">Gọi tư vấn miễn phí</button>
+        <button onclick="showInfo('callback')">Yêu cầu gọi lại</button>
+
+        <!-- KHUNG THÔNG TIN ĐỘNG -->
+        <div class="contact-info" id="zaloInfo">
+            <p><strong>Số điện thoại:</strong> 0123 456 789</p>
+            <p><strong>Địa chỉ:</strong> 123 Đường ABC, TP.HCM</p>
+            <p> <img src="qr.gpg"> </p>
+        </div>
+
+        <div class="contact-info" id="callInfo">
+            <p>📞 Gọi ngay: <strong>0123 456 789</strong></p>
+            <p>Hoặc nhấn vào số để gọi trực tiếp trên di động.</p>
+        </div>
+
+        <div class="contact-info" id="callbackInfo">
+            <p><strong>Yêu cầu gọi lại:</strong></p>
+            <input type="text" placeholder="Họ và tên">
+            <input type="text" placeholder="Số điện thoại">
+            <button class="send-btn">Gửi yêu cầu</button>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER GIỐNG LILI (Đồng bộ từ Landingpage.html) ===== -->
+    <footer>
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-3">
+                    <!-- SỬ DỤNG LOGO TỪ LANDINGPAGE -->
+                    <img src="unnamed (1).jpg" alt="logo" class="footer-logo">
+                    <p>📞 0368.860.660 (chính)</p>
+                    <p>📞 0388.468.620 (phụ)</p>
+                    <p>📧 Tkw-nhom4@gmail.com</p>
+                    <p>📍 140 Lê Trọng Tấn, Tây Thạnh, Tân Phú, Thành phố Hồ Chí Minh 700000, Việt Nam</p>
+                    <p>🕒 Thứ 2 - CN: 8h00 - 24h00</p>
+
+                    <div class="social mt-2">
+                        <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" title="TikTok"><i class="bi bi-tiktok"></i></a>
+                        <a href="#" title="YouTube"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2">
+                    <div class="footer-title">DỊCH VỤ KHÁCH HÀNG</div>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Điều khoản và điều kiện</a></li>
+                        <li><a href="#">Chính sách trả hàng</a></li>
+                        <li><a href="#">Chính sách giao hàng</a></li>
+                        <li><a href="#">Quyền riêng tư</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2">
+                    <div class="footer-title">CẨM NANG SỬ DỤNG</div>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Tại sao chọn bạc cao cấp?</a></li>
+                        <li><a href="#">Cách làm trắng bạc</a></li>
+                        <li><a href="#">Phân biệt S925, S999</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2">
+                    <div class="footer-title">THÔNG TIN CHUNG</div>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Tin trang sức</a></li>
+                        <li><a href="#">Quyền lợi thành viên</a></li>
+                        <li><a href="#">Liên hệ</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3">
+                    <div class="footer-title">Ý KIẾN ĐÓNG GÓP</div>
+                    <p>HNN2T luôn mong nhận ý kiến đóng góp để nâng cấp dịch vụ và sản phẩm.</p>
+                    <button class="btn btn-outline-dark btn-sm">GỬI Ý KIẾN</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JS CHO CÁC CHỨC NĂNG LIÊN HỆ NỔI -->
+    <script>
+        const contactIcon = document.getElementById("contactIcon");
+        const contactMenu = document.getElementById("contactMenu");
+        const infoBoxes = document.querySelectorAll(".contact-info");
+
+        // Mở/đóng menu khi bấm icon
+        contactIcon.onclick = () => {
+            contactMenu.style.display =
+                contactMenu.style.display === "block" ? "none" : "block";
+        };
+
+        // Ẩn menu khi click ra ngoài
+        document.addEventListener("click", (e) => {
+            if (!contactMenu.contains(e.target) && !contactIcon.contains(e.target)) {
+                contactMenu.style.display = "none";
+                infoBoxes.forEach(box => box.style.display = "none");
+            }
+        });
+
+        // Mở link Facebook
+        function openFacebook() {
+            window.open("https://www.facebook.com/share/17o4VynWAo/?mibextid=wwXIfr", "_blank");
+        }
+
+        // Hiện nội dung từng mục
+        function showInfo(type) {
+            infoBoxes.forEach(box => box.style.display = "none");
+            if (type === "zalo") document.getElementById("zaloInfo").style.display = "block";
+            if (type === "call") document.getElementById("callInfo").style.display = "block";
+            if (type === "callback") document.getElementById("callbackInfo").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>

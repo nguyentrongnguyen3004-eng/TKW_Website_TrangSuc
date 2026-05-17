@@ -1,0 +1,224 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: flex-start;
+            gap: 50px;
+        }
+
+        /* Cột hình ảnh bên trái */
+        .image-section {
+            flex: 1;
+            text-align: center;
+        }
+
+            .image-section img {
+                width: 100%;
+                max-width: 500px;
+                border-radius: 10px;
+                object-fit: cover;
+                box-shadow: 0 0 10px rgba(0,0,0,0.05);
+            }
+        /* Cột chi tiết bên phải */
+        .details {
+            flex: 1;
+        }
+
+            .details h1 {
+                font-size: 26px;
+                color: #333;
+                margin-bottom: 15px;
+            }
+
+        .price {
+            font-size: 24px;
+            color: #d60000;
+            font-weight: bold;
+            margin: 10px 0 20px;
+        }
+
+        .description {
+            color: #555;
+            line-height: 1.7;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+        /* Nút mua */
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .buy-now {
+            background-color: #e40000;
+            color: white;
+        }
+
+        .add-cart {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .order {
+            background-color: #ff9800;
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+        .icon{
+            margin-top : 20px ;
+        }
+        .row.equal-height {
+            display: flex;
+            align-items: stretch;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="image-section">
+            <img src="https://lili.vn/wp-content/uploads/2021/11/Lac-tay-bac-nu-co-4-la-cach-dieu-LILI_661577_2.jpg" alt="Lắc Tay Bạc Ta S999">
+        </div>
+
+        <div class="details">
+            <h1>Lắc Tay Bạc Ta S999 Nữ Cỏ 4 Lá Cách Điệu Đẹp LILI_661577</h1>
+            <div class="price"> 1.187.000₫</div>
+            <div class="description">
+                Chiếc lắc tay được làm từ bạc Ta S999 với điểm nhấn là thiết kế hình cỏ 4 lá cách điệu.
+                Lá đầu tiên đại diện cho niềm tin, lá thứ hai là sự hy vọng, lá thứ ba đại diện cho tình yêu và lá thứ tư là sự may mắn.
+                Chiếc lắc tay xinh xắn này chắc chắn sẽ mang đến vẻ đẹp, sức hút tuyệt vời cho chủ nhân của nó.
+            </div>
+            <div class="buttons">
+                <button class="buy-now" onclick="muangay()">MUA NGAY</button>
+                <button class="add-cart" onclick="themgiohang()">THÊM VÀO GIỎ</button>
+                <button class="order" onclick="LienHe()">LIÊN HỆ</button>
+            </div>
+
+            <div class="icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-box-seam-fill text-primary" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M15.528 2.973a.75.75 0 0 1 .472.696v8.662a.75.75 0 0 1-.472.696l-7.25 2.9a.75.75 0 0 1-.557 0l-7.25-2.9A.75.75 0 0 1 0 12.331V3.669a.75.75 0 0 1 .471-.696L7.443.184l.01-.003.268-.108a.75.75 0 0 1 .558 0l.269.108.01.003zM10.404 2 4.25 4.461 1.846 3.5 1 3.839v.4l6.5 2.6v7.922l.5.2.5-.2V6.84l6.5-2.6v-.4l-.846-.339L8 5.961 5.596 5l6.154-2.461z" />
+                </svg>
+                Ưu đãi miễn phí giao hàng
+            </div>
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clock-fill text-black" viewBox="0 0 16 16">
+                    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z" />
+                </svg>
+                Thời gian giao hàng dự kiến: "Giao hàng từ 3-5 ngày"
+            </div>
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard2-check-fill text-primary-emphasis" viewBox="0 0 16 16">
+                    <path d="M10 .5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5.5.5 0 0 1-.5.5.5.5 0 0 0-.5.5V2a.5.5 0 0 0 .5.5h5A.5.5 0 0 0 11 2v-.5a.5.5 0 0 0-.5-.5.5.5 0 0 1-.5-.5" />
+                    <path d="M4.085 1H3.5A1.5 1.5 0 0 0 2 2.5v12A1.5 1.5 0 0 0 3.5 16h9a1.5 1.5 0 0 0 1.5-1.5v-12A1.5 1.5 0 0 0 12.5 1h-.585q.084.236.085.5V2a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 4 2v-.5q.001-.264.085-.5m6.769 6.854-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 9.793l2.646-2.647a.5.5 0 0 1 .708.708" />
+                </svg>
+                Chính sách kiểm hàng: "Được kiểm tra hàng trước khi thanh toán"
+            </div>
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-currency-exchange text-warning" viewBox="0 0 16 16">
+                    <path d="M0 5a5 5 0 0 0 4.027 4.905 6.5 6.5 0 0 1 .544-2.073C3.695 7.536 3.132 6.864 3 5.91h-.5v-.426h.466V5.05q-.001-.07.004-.135H2.5v-.427h.511C3.236 3.24 4.213 2.5 5.681 2.5c.316 0 .59.031.819.085v.733a3.5 3.5 0 0 0-.815-.082c-.919 0-1.538.466-1.734 1.252h1.917v.427h-1.98q-.004.07-.003.147v.422h1.983v.427H3.93c.118.602.468 1.03 1.005 1.229a6.5 6.5 0 0 1 4.97-3.113A5.002 5.002 0 0 0 0 5m16 5.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0m-7.75 1.322c.069.835.746 1.485 1.964 1.562V14h.54v-.62c1.259-.086 1.996-.74 1.996-1.69 0-.865-.563-1.31-1.57-1.54l-.426-.1V8.374c.54.06.884.347.966.745h.948c-.07-.804-.779-1.433-1.914-1.502V7h-.54v.629c-1.076.103-1.808.732-1.808 1.622 0 .787.544 1.288 1.45 1.493l.358.085v1.78c-.554-.08-.92-.376-1.003-.787zm1.96-1.895c-.532-.12-.82-.364-.82-.732 0-.41.311-.719.824-.809v1.54h-.005zm.622 1.044c.645.145.943.38.943.796 0 .474-.37.8-1.02.86v-1.674z" />
+                </svg>
+                Thanh toán khi nhận hàng 
+            </div>
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-repeat text-primary" viewBox="0 0 16 16">
+                    <path d="M11 5.466V4H5a4 4 0 0 0-3.584 5.777.5.5 0 1 1-.896.446A5 5 0 0 1 5 3h6V1.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384l-2.36 1.966a.25.25 0 0 1-.41-.192m3.81.086a.5.5 0 0 1 .67.225A5 5 0 0 1 11 13H5v1.466a.25.25 0 0 1-.41.192l-2.36-1.966a.25.25 0 0 1 0-.384l2.36-1.966a.25.25 0 0 1 .41.192V12h6a4 4 0 0 0 3.585-5.777.5.5 0 0 1 .225-.67Z" />
+                </svg>
+                Đổi trả trong 7 ngày 
+            </div>
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-credit-card text-success" viewBox="0 0 16 16">
+                    <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v1h14V4a1 1 0 0 0-1-1zm13 4H1v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z" />
+                    <path d="M2 10a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z" />
+                </svg>
+                Trả góp: "Trả góp 0% (áp dụng với thẻ tín dụng)"
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-5">
+        <div class="row g-4 align-items-start">
+
+            <!-- Cột Thông số sản phẩm -->
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body bg-light rounded">
+                        <h3 class="text-center mb-3 fw-semibold">Thông số sản phẩm</h3>
+                        <table class="table table-borderless mb-0">
+                            <tr><td class="fw-semibold text-secondary">Chất liệu</td><td>Bạc Ta S999 nguyên chất</td></tr>
+                            <tr><td class="fw-semibold text-secondary">Màu sắc</td><td>Bạc sáng bóng</td></tr>
+                            <tr><td class="fw-semibold text-secondary">Kích thước</td><td>Dài 16 cm (có thể điều chỉnh)</td></tr>
+                            <tr><td class="fw-semibold text-secondary">Kiểu dáng</td><td>Cỏ 4 lá cách điệu</td></tr>
+                            <tr><td class="fw-semibold text-secondary">Thương hiệu</td><td>LILI Silver</td></tr>
+                            <tr><td class="fw-semibold text-secondary">Phù hợp</td><td>Nữ, phong cách nhẹ nhàng - may mắn</td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cột Kiểm định chất lượng -->
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body bg-light rounded text-center">
+                        <h3 class="text-center mb-3 fw-semibold">Kiểm định chất lượng</h3>
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <img src="https://lili.vn/wp-content/uploads/2020/10/Chung-chi-giam-dinh-bac-LiLi.jpg"
+                                     class="img-fluid rounded shadow-sm" alt="Giấy kiểm định 1">
+                            </div>
+                            <div class="col-6">
+                                <img src="https://lili.vn/wp-content/uploads/2020/10/Chung-chi-giam-dinh-vang-LiLi.jpg"
+                                     class="img-fluid rounded shadow-sm" alt="Giấy kiểm định 2">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+
+    <script>
+        function muangay() {
+            alert("Bạn đã chọn MUA NGAY sản phẩm Lắc Tay Bạc Ta S999!");
+        }
+
+        function themgiohang() {
+            alert("Sản phẩm đã được thêm vào giỏ hàng!");
+        }
+
+        function LienHe() {
+            alert("Bạn đã chọn LIÊN HỆ! Nhân viên sẽ liên hệ với bạn sớm nhất.");
+        }
+    </script>
+</body>
+</html>

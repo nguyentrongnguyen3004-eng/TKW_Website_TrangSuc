@@ -1,0 +1,171 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4; /* Giữ màu nền */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Đã loại bỏ: #accountBtn (nút kích hoạt modal) */
+
+/* Đã loại bỏ: .modal (thuộc tính display: none và background mờ)
+           Giữ lại .modal-content và đổi tên thành .auth-container
+           (Vì trong HTML trước đó, chúng ta đã dùng ID #authContainer) */
+
+.modal-content {
+    background-color: #fff;
+    /* margin: 10% auto; (Đã loại bỏ vì body đã căn giữa) */
+    padding: 30px 40px; /* Tăng padding để đẹp hơn theo HTML trước đó */
+    border-radius: 8px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* Cập nhật shadow để đẹp hơn */
+    position: relative;
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    /* Căn chỉnh vị trí tuyệt đối để giống ảnh hơn */
+    position: absolute;
+    top: 15px;
+    right: 25px;
+}
+
+    .close-btn:hover {
+        color: #000;
+    }
+
+.tabs {
+    display: flex;
+    justify-content: space-around;
+    border-bottom: 2px solid #eee; /* Chỉnh lại độ dày border */
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 15px 10px; /* Tăng padding để tab to hơn */
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600; /* Điều chỉnh font weight */
+    color: #999;
+    flex-grow: 1;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+}
+
+    .tab-btn.active {
+        color: #000;
+        border-bottom-color: #000;
+    }
+
+.form-container {
+    display: none;
+    padding-top: 15px; /* Thêm padding trên */
+}
+
+    .form-container.active {
+        display: block;
+    }
+
+/* Gom input lại để giảm lặp */
+input[type="text"], input[type="password"], input[type="tel"], input[type="email"], input[type="date"] {
+    width: 100%;
+    padding: 12px; /* Chỉnh lại padding */
+    margin: 0; /* Xóa margin cũ */
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    font-size: 16px;
+    border-radius: 4px; /* Thêm bo góc */
+    outline-color: #000;
+}
+
+/* Cần thêm khoảng cách giữa các input (đã được xử lý trong HTML bằng gap) */
+
+.submit-btn {
+    background-color: #000;
+    color: white;
+    padding: 12px 20px; /* Chỉnh lại padding */
+    margin-top: 10px;
+    border: none;
+    border-radius: 4px; /* Thêm bo góc */
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 0; /* Xóa letter-spacing cũ */
+    transition: background-color 0.3s;
+}
+
+    .submit-btn:hover {
+        background-color: #333;
+    }
+
+.forgot-password {
+    display: block;
+    text-align: center; /* Căn giữa lại */
+    color: #555; /* Đổi màu cho nhẹ nhàng */
+    text-decoration: none;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.interest-title {
+    text-align: left; /* Chỉnh lại căn lề trái */
+    font-size: 14px;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-weight: normal; /* Chỉnh lại font weight */
+    color: #555;
+}
+
+.interest-options {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin-bottom: 5px; /* Giảm margin bottom */
+}
+
+.interest-btn {
+    background-color: #f9f9f9; /* Chỉnh lại màu nền */
+    color: #000;
+    padding: 8px 15px; /* Chỉnh lại padding */
+    border: 1px solid #ccc; /* Chỉnh lại màu border */
+    border-radius: 20px; /* Thêm bo góc tròn */
+    cursor: pointer;
+    flex-grow: 1;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+    .interest-btn.selected {
+        background-color: #000;
+        color: #fff;
+        border-color: #000;
+    }
+
+/* Thông báo toàn màn hình */
+#screenMessage {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.8); /* Chuyển sang màu tối */
+    color: white;
+    padding: 15px 30px; /* Chỉnh lại padding */
+    border-radius: 8px; /* Chỉnh lại bo góc */
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1001; /* Chỉnh lại z-index */
+    text-align: center;
+    /* Đã loại bỏ animation fadeIn vì không cần thiết */
+}

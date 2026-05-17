@@ -1,0 +1,267 @@
+
+      <!DOCTYPE html>
+
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hệ thống cửa hàng</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+.container {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 30px;
+  max-width: 850px;
+  width: 90%;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 8px;
+}
+
+.store {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+.store img {
+  width: 240px;
+  height: 160px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.store-info {
+  flex: 1;
+  min-width: 260px;
+}
+
+.store-info p {
+  margin: 6px 0;
+  line-height: 1.5;
+}
+
+.map-link {
+  color: #e60000;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* ICON LIÊN HỆ */
+.contact-icon {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background-color: #e60000;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: 0.3s;
+  z-index: 999;
+}
+
+.contact-icon:hover {
+  transform: scale(1.1);
+  background-color: #c50000;
+}
+
+.contact-menu {
+  position: fixed;
+  bottom: 100px;
+  right: 30px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  padding: 15px;
+  width: 260px;
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.contact-menu button {
+  width: 100%;
+  margin: 6px 0;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #e60000;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.contact-menu button:hover {
+  background: #c50000;
+}
+
+.contact-info {
+  display: none;
+  margin-top: 10px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  margin: 6px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.send-btn {
+  background: #e60000;
+  color: white;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 14px;
+}
+
+.send-btn:hover {
+  background: #c50000;
+}
+
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>HỆ THỐNG CỬA HÀNG - TP.HCM</h1>
+
+<div class="store">
+  <img src="store1.jpg" alt="Chi nhánh 1">
+  <div class="store-info">
+    <p><strong>Chi Nhánh:</strong> 160 Âu Cơ, P.9, Q.Tân Bình, TP.HCM</p>
+    <p><strong>ĐT:</strong> 1900.6771</p>
+    <p><strong>Mail:</strong> lienhe@trangsucdep1.com</p>
+    <p><strong>Sản phẩm nổi bật</strong> Nhẫn cưới, Nhâc cầu hôn, Quà tặng nhẫn kim cương, vàng các loại,…</p>
+  </div>
+</div>
+
+<div class="store">
+  <img src="store2.jpg" alt="Chi nhánh 2">
+  <div class="store-info">
+    <p><strong>Chi Nhánh:</strong> 199 Âu Cơ, P.5, Q.11, TP.HCM </p>
+    <p><strong>ĐT:</strong> 1900.6772</p>
+    <p><strong>Mail:</strong> lienhe@trangsucdep2.com</p>
+    <p><strong>Sản phẩm nổi bật:</strong> Các dây chuyền theo trends, lắc tay, lắc chân,…</p>
+  </div>
+</div>
+
+<div class="store">
+  <img src="store3.jpg" alt="Chi nhánh 3">
+  <div class="store-info">
+    <p><strong>Chi Nhánh:</strong> 190D Trần Quang Khải, P.Tân Định, Q.1, TP.HCM </p>
+    <p><strong>ĐT:</strong> 1900.6773</p>
+    <p><strong>Mail:</strong> lienhe@trangsucdep3.com</p>
+    <p><strong>Sản phẩm nổi bật:</strong> Trang sức cưới, các gói sản phẩm trang sức phục vụ cho tiệc, đám cưới,…</p>
+  </div>
+</div>
+
+
+  </div>
+
+  <!-- NÚT LIÊN HỆ -->
+
+  <div class="contact-icon" id="contactIcon">☎</div>
+
+  <!-- MENU LIÊN HỆ -->
+
+  <div class="contact-menu" id="contactMenu">
+    <button onclick="openFacebook()">Facebook</button>
+    <button onclick="showInfo('zalo')">Zalo</button>
+    <button onclick="showInfo('call')">Gọi tư vấn miễn phí</button>
+    <button onclick="showInfo('callback')">Yêu cầu gọi lại</button>
+
+
+<div class="contact-info" id="zaloInfo">
+  <p><strong>Số điện thoại:</strong> 0123 456 789</p>
+  <p><img src="qr.jpg" alt="QR Zalo" width="100"></p>
+</div>
+
+<div class="contact-info" id="callInfo">
+  <p>📞 Gọi ngay Hotline: </p>
+  <p><strong>0123 456 789</strong></p>
+</div>
+
+<div class="contact-info" id="callbackInfo">
+  <p><strong>Yêu cầu gọi lại:</strong></p>
+  <input type="text" placeholder="Họ và tên">
+  <input type="text" placeholder="Số điện thoại">
+  <button class="send-btn" onclick="sendRequest()">Gửi yêu cầu</button>
+</div>
+
+
+  </div>
+
+  <script>
+    const contactIcon = document.getElementById("contactIcon");
+    const contactMenu = document.getElementById("contactMenu");
+    const infoBoxes = document.querySelectorAll(".contact-info");
+
+    contactIcon.onclick = () => {
+      contactMenu.style.display = contactMenu.style.display === "block" ? "none" : "block";
+    };
+
+    document.addEventListener("click", (e) => {
+      if (!contactMenu.contains(e.target) && !contactIcon.contains(e.target)) {
+        contactMenu.style.display = "none";
+        infoBoxes.forEach(box => box.style.display = "none");
+      }
+    });
+
+    function openFacebook() {
+      window.open("https://www.facebook.com/share/17o4VynWAo/?mibextid=wwXIfr", "_blank");
+    }
+
+    function showInfo(type) {
+      infoBoxes.forEach(box => box.style.display = "none");
+      document.getElementById(type + "Info").style.display = "block";
+    }
+
+    function sendRequest() {
+      alert("Cảm ơn bạn đã gửi yêu cầu, nhân viên sẽ liên hệ với bạn sớm thôi!");
+    }
+  </script>
+
+</body>
+</html>

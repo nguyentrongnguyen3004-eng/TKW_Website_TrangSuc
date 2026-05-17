@@ -1,0 +1,541 @@
+﻿
+
+/*Bộ sưu tập */
+.Bo_suu_tap {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+
+.section-title {
+    font-weight: 700;
+    margin: 0; /* Xóa margin cũ */
+    font-size: 22px;
+    padding: 40px;
+    /* Đã xóa CSS tạo gạch ngang tự động */
+}
+
+/* ===== SECTION TITLE MỚI CÓ GẠCH HAI BÊN ===== */
+.section-title-lined {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    font-weight: 700;
+    font-size: 24px; /* Tăng kích thước chữ cho nổi bật */
+    color: #111;
+    padding: 40px 0;
+    margin: 0; /* Đặt margin 0 để kiểm soát khoảng cách */
+}
+
+    /* Pseudo-element để tạo gạch ngang */
+    .section-title-lined::before,
+    .section-title-lined::after {
+        content: '';
+        flex: 1; /* Cho phép gạch ngang lấp đầy không gian trống */
+        border-bottom: 1px solid #ccc;
+        margin: 0 10px; /* Khoảng cách giữa gạch và chữ */
+    }
+.products-grid {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 50px;
+    overflow-x: auto;
+    padding: 10px 0;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+    .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+.product-image {
+    width: 100%;
+    height: 250px;
+    background-color: #f8f8f8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+    .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.product-placeholder {
+    font-size: 60px;
+    color: #ddd;
+}
+
+.product-name {
+    padding: 20px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #333;
+    background: white;
+}
+/* Vòng-lắc*/
+.header_1 {
+    text-align: center;
+    margin: 40px 0 60px 0;
+    position: relative;
+}
+
+    .header_1::before,
+    .header_1::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        width: 30%;
+        height: 1px;
+        background-color: #333;
+    }
+
+    .header_1::before {
+        left: 0;
+    }
+
+    .header_1::after {
+        right: 0;
+    }
+
+    .header_1 span {
+        font-size: 2.5rem;
+        font-weight: 600;
+        letter-spacing: 8px;
+        color: #2c3e50;
+        text-transform: uppercase;
+        padding: 0 30px;
+        background-color: #f8f9fa;
+    }
+
+.card {
+    margin: 20px auto;
+    border: 1px solid #ddd;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+.card-img-top {
+    height: 280px;
+    object-fit: cover;
+}
+
+.card-title {
+    color: #e74c3c;
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.card-text {
+    color: #555;
+    min-height: 60px;
+}
+
+.btn-primary {
+    background-color: #3498db;
+    border: none;
+    padding: 10px 20px;
+}
+
+    .btn-primary:hover {
+        background-color: #2980b9;
+    }
+
+.row {
+    margin-bottom: 30px;
+}
+/*Nhẫn*/
+.header_2 {
+    text-align: center;
+    margin: 40px 0 60px 0;
+    position: relative;
+}
+
+    .header_2::before,
+    .header_2::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        width: 30%;
+        height: 1px;
+        background-color: #333;
+    }
+
+    .header_2::before {
+        left: 0;
+    }
+
+    .header_2::after {
+        right: 0;
+    }
+
+    .header_2 {
+        font-size: 2.5rem;
+        font-weight: 600;
+        letter-spacing: 8px;
+        color: #2c3e50;
+        text-transform: uppercase;
+        padding: 0 30px;
+        background-color: #f8f9fa;
+    }
+
+.card {
+    margin: 20px auto;
+    border: 1px solid #ddd;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+.card-img-top {
+    height: 280px;
+    object-fit: cover;
+}
+
+.card-title {
+    color: #e74c3c;
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.card-text {
+    color: #555;
+    min-height: 60px;
+}
+
+.btn-primary {
+    background-color: #3498db;
+    border: none;
+    padding: 10px 20px;
+}
+
+    .btn-primary:hover {
+        background-color: #2980b9;
+    }
+
+.row {
+    margin-bottom: 30px;
+}
+/*Dây chuyền */
+.header_3 {
+    text-align: center;
+    margin: 40px 0 60px 0;
+    position: relative;
+}
+
+    .header_3::before,
+    .header_3::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        width: 30%;
+        height: 1px;
+        background-color: #333;
+    }
+
+    .header_3::before {
+        left: 0;
+    }
+
+    .header_3::after {
+        right: 0;
+    }
+
+    .header_3  {
+        font-size: 2.5rem;
+        font-weight: 600;
+        letter-spacing: 8px;
+        color: #2c3e50;
+        text-transform: uppercase;
+        padding: 0 30px;
+        background-color: #f8f9fa;
+    }
+
+.card {
+    margin: 20px auto;
+    border: 1px solid #ddd;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+.card-img-top {
+    height: 280px;
+    object-fit: cover;
+}
+
+.card-title {
+    color: #e74c3c;
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.card-text {
+    color: #555;
+    min-height: 60px;
+}
+
+.btn-primary {
+    background-color: #3498db;
+    border: none;
+    padding: 10px 20px;
+}
+
+    .btn-primary:hover {
+        background-color: #2980b9;
+    }
+
+.row {
+    margin-bottom: 30px;
+}
+/*Bông tai */
+.header_4 {
+    text-align: center;
+    margin: 40px 0 60px 0;
+    position: relative;
+}
+
+    .header_4::before,
+    .header_4::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        width: 30%;
+        height: 1px;
+        background-color: #333;
+    }
+
+    .header_4::before {
+        left: 0;
+    }
+
+    .header_4::after {
+        right: 0;
+    }
+
+.header_4 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: 8px;
+    color: #2c3e50;
+    text-transform: uppercase;
+    padding: 0 30px;
+    background-color: #f8f9fa;
+}
+
+.card {
+    margin: 20px auto;
+    border: 1px solid #ddd;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+.card-img-top {
+    height: 280px;
+    object-fit: cover;
+}
+
+.card-title {
+    color: #e74c3c;
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.card-text {
+    color: #555;
+    min-height: 60px;
+}
+
+.btn-primary {
+    background-color: #3498db;
+    border: none;
+    padding: 10px 20px;
+}
+
+    .btn-primary:hover {
+        background-color: #2980b9;
+    }
+
+.row {
+    margin-bottom: 30px;
+}
+/*CHARM PANDORA*/
+.header_5 {
+    text-align: center;
+    margin: 40px 0 60px 0;
+    position: relative;
+}
+
+    .header_5::before,
+    .header_5::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        width: 30%;
+        height: 1px;
+        background-color: #333;
+    }
+
+    .header_5::before {
+        left: 0;
+    }
+
+    .header_5::after {
+        right: 0;
+    }
+
+.header_5  {
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: 8px;
+    color: #2c3e50;
+    text-transform: uppercase;
+    padding: 0 30px;
+    background-color: #f8f9fa;
+}
+
+.card {
+    margin: 20px auto;
+    border: 1px solid #ddd;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+.card-img-top {
+    height: 280px;
+    object-fit: cover;
+}
+
+.card-title {
+    color: #e74c3c;
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.card-text {
+    color: #555;
+    min-height: 60px;
+}
+
+.btn-primary {
+    background-color: #3498db;
+    border: none;
+    padding: 10px 20px;
+}
+
+    .btn-primary:hover {
+        background-color: #2980b9;
+    }
+
+.row {
+    margin-bottom: 30px;
+}
+/*KHUYÊN XỎ*/
+.header_6 {
+    text-align: center;
+    margin: 40px 0 60px 0;
+    position: relative;
+}
+
+    .header_6::before,
+    .header_6::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        width: 30%;
+        height: 1px;
+        background-color: #333;
+    }
+
+    .header_6::before {
+        left: 0;
+    }
+
+    .header_6::after {
+        right: 0;
+    }
+
+.header_6 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: 8px;
+    color: #2c3e50;
+    text-transform: uppercase;
+    padding: 0 30px;
+    background-color: #f8f9fa;
+}
+
+.card {
+    margin: 20px auto;
+    border: 1px solid #ddd;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+.card-img-top {
+    height: 280px;
+    object-fit: cover;
+}
+
+.card-title {
+    color: #e74c3c;
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.card-text {
+    color: #555;
+    min-height: 60px;
+}
+
+.btn-primary {
+    background-color: #3498db;
+    border: none;
+    padding: 10px 20px;
+}
+
+    .btn-primary:hover {
+        background-color: #2980b9;
+    }
+
+.row {
+    margin-bottom: 30px;
+}

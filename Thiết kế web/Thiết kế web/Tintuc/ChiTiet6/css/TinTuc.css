@@ -1,0 +1,104 @@
+﻿/* Toàn trang */
+body {
+    font-family: "Roboto", sans-serif;
+    background: #fff;
+    line-height: 1.6;
+}
+
+/* --- Mục lục bài viết --- */
+.toc {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 30px 0;
+    border: 1px solid #dee2e6;
+}
+
+    .toc h5 {
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .toc ul {
+        list-style: none;
+        padding-left: 0;
+        margin: 0;
+    }
+
+        .toc ul li {
+            margin: 5px 0;
+        }
+
+        .toc ul ul {
+            padding-left: 20px;
+            margin-top: 4px;
+        }
+
+
+    .toc a {
+        text-decoration: none;
+        color: #000;
+        transition: color 0.2s ease;
+    }
+
+        .toc a:hover {
+            color: #c0392b;
+            text-decoration: underline;
+        }
+
+/* Hiệu ứng cuộn mượt */
+html {
+    scroll-behavior: smooth;
+}
+
+/* --- Nội dung bài viết --- */
+section h2 {
+    color: #c0392b;
+    font-size: 1.4rem;
+    margin-top: 40px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+section h3 {
+    font-size: 1.15rem;
+    margin-top: 25px;
+    color: #333;
+    font-weight: 600;
+}
+
+p {
+    margin-bottom: 15px;
+    color: #555;
+    text-align: justify;
+}
+
+/* Giới hạn chiều rộng nội dung cho dễ đọc */
+.content {
+    max-width: 900px;
+    margin: auto;
+}
+
+.breadcrumb a {
+    color: inherit; /* Giữ màu chữ tự nhiên */
+    text-decoration: none; /* Bỏ gạch chân */
+}
+
+.breadcrumb li:hover {
+    color: #c0392b; /* Đổi màu khi hover */
+}
+
+.caption {
+    padding: 12px;
+    font-size: 12px;
+    color: #555;
+    font-family: "Segoe UI", sans-serif;
+    text-align: center;
+}
+
+img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    display: block;
+}

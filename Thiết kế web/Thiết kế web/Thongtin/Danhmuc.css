@@ -1,0 +1,208 @@
+
+
+.container {
+    max-width: 1200px;
+}
+
+/* Quy tắc ẩn nội dung */
+.hidden {
+    display: none !important;
+}
+
+/* --- QUY TẮC CỐ ĐỊNH KÍCH THƯỚC ẢNH --- */
+
+.image-container {
+    width: 100%;
+    /* 56.25% tương đương với tỷ lệ 16:9 (9/16 * 100) */
+    padding-top: 56.25%; 
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 5px; /* Khoảng cách giữa ảnh và tiêu đề */
+}
+
+.article-card img {
+    position: absolute; /* Đặt ảnh phủ lên container */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Đảm bảo ảnh lấp đầy container mà không bị méo */
+    display: block;
+}
+
+/* --- TIÊU ĐỀ CHUNG --- */
+.section-title {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #333;
+    padding-bottom: 5px;
+}
+
+.main-content .section-title {
+    font-size: 2em;
+    margin-bottom: 25px !important;
+}
+
+/* --- CỘT TRÁI: NỘI DUNG CHÍNH (main-content) --- */
+.main-content {
+    /* CHỈNH SỬA: Xóa khoảng cách bên phải cạnh Danh mục */
+    padding-right: 0; 
+}
+
+/* Bài viết */
+.article-card {
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    overflow: hidden; 
+}
+
+/* Đảm bảo toàn bộ thẻ bài viết là một khu vực có thể click */
+.article-card .card-body a {
+    text-decoration: none;
+    color: inherit;
+}
+.article-title {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+.article-date {
+    font-size: 0.9em;
+    color: #888;
+}
+
+/* --- CỘT PHẢI: DANH MỤC & MỚI NHẤT (sidebar) --- */
+.sidebar {
+    border-left: 1px solid #eee; /* Đường kẻ phân chia cột */
+    /* CHỈNH SỬA: Giảm khoảng cách bên trái để gần cột nội dung chính hơn */
+    padding-left: 10px;
+}
+
+.category-section h2, .latest-articles-section h2 {
+    font-size: 1.8em;
+    border-bottom: 2px solid #333;
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+}
+
+/* Danh sách Danh Mục */
+.category-list li {
+    padding: 5px 0;
+    border-bottom: 1px solid #f0f0f0; 
+}
+
+.category-list li a {
+    text-decoration: none;
+    color: #555;
+    font-size: 1.05em;
+    display: block;
+    padding: 3px 0;
+}
+
+.category-list li a:hover {
+    color: #000;
+}
+
+/* Mục đang được chọn */
+.category-list .active-link {
+    font-weight: bold;
+    color: #000 !important;
+}
+
+/* Bài viết mới nhất */
+.latest-articles-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid #f5f5f5; 
+}
+
+.latest-articles-list li:last-child {
+    border-bottom: none;
+}
+
+.latest-title {
+    font-size: 1em;
+    color: #555;
+    margin-bottom: 0;
+}
+
+/* Breadcrumb */
+.breadcrumb-path {
+    font-size: 0.9em;
+    color: #888;
+    margin-bottom: 25px;
+}
+
+.breadcrumb-path .active-path {
+    font-weight: bold;
+    color: #333;
+}
+
+/* --- CSS CHO BÀI VIẾT CHI TIẾT --- */
+
+.detail-intro {
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.detail-subtitle {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #333;
+    margin-top: 35px;
+    margin-bottom: 15px;
+}
+
+.detail-sub-heading {
+    font-size: 1.4em;
+    font-weight: 600;
+    color: #555;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.detail-content-img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Mục lục (TOC) */
+.toc-box {
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin-bottom: 30px;
+    background-color: #f9f9f9;
+}
+
+.toc-title {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.toc-list {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.toc-list li {
+    margin-bottom: 5px;
+}
+
+.toc-list a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.toc-list a:hover {
+    text-decoration: underline;
+}

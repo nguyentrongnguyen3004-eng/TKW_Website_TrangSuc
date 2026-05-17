@@ -1,0 +1,962 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Landing Page - Mẫu LILI</title>
+
+    <!-- Bootstrap CSS + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        /* ---------- CHUNG ---------- */
+        :root {
+            --accent: #22a43c;
+            --muted: #777;
+            --danger: #d10000;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff;
+            color: #111;
+        }
+
+        /* ---------- HEADER TRÊN (logo giữa, tìm kiếm + icon phải) ---------- */
+        .top-header {
+            position: relative;
+            padding: 12px 40px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+
+            .brand .sub {
+                font-style: italic;
+                color: gray;
+                font-weight: 400;
+                font-size: 16px;
+                margin-left: 8px;
+            }
+
+        /* area chứa search + icons đặt chế độ absolute để hiển thị ở bên phải */
+        .header-right {
+            position: absolute;
+            right: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-input {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            overflow: hidden;
+            /* Đảm bảo chiều cao tối thiểu cho toàn bộ khung tìm kiếm */
+            height: 24px;
+        }
+
+            .search-input input {
+                border: 0;
+                font-size: 13px; /* Giảm cỡ chữ */
+                /* Giữ padding nhỏ để chữ không chạm viền */
+                padding: 1px 6px;
+                width: 220px;
+                outline: none;
+                /* Chiều cao tối đa bằng khung cha */
+                height: 100%;
+            }
+
+            .search-input button {
+                background: red;
+                color: #fff;
+                border: 0;
+                cursor: pointer;
+                /* Chiều cao tối đa bằng khung cha */
+                height: 100%;
+                /* Dùng flex để căn giữa icon */
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0 6px;
+            }
+
+                /* Điều chỉnh kích thước icon */
+                .search-input button .bi {
+                    font-size: 14px;
+                    margin: 0;
+                    display: block;
+                }
+
+
+        .header-right .bi {
+            font-size: 22px; /* Đã đặt lại kích thước icon ở đây */
+            cursor: pointer;
+            margin-left: 6px;
+            color: #222;
+        }
+
+        /* ---------- NAVBAR (menu) ---------- */
+        .main-nav {
+            border-bottom: 1px solid #ddd;
+            background: #fff;
+        }
+
+            .main-nav .nav-link {
+                text-transform: uppercase;
+                font-weight: 700;
+                color: #222 !important; /* Đã sửa lỗi chính tả ở đây */
+                padding: 16px 12px;
+            }
+
+                .main-nav .nav-link:hover {
+                    color: #f7c948 !important; /* ĐÃ SỬA: Màu vàng khi hover cho tất cả */
+                }
+
+        .label-hot {
+            display: inline-block;
+            background: #ffeb3b;
+            color: #d32f2f;
+            font-weight: 800;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        /* ---------- BANNER FULL WIDTH (Đã sửa) ---------- */
+        .banner {
+            /* Ảnh nền full width */
+            background-image: url("Screenshot 2025-11-04 144916.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            /* Chiều cao cố định */
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* Đã xóa CSS cho .banner img */
+
+
+        .contact-icon {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #f61111;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            z-index: 9999;
+        }
+
+            .contact-icon:hover {
+                transform: scale(1.1);
+                background-color: #d01212;
+            }
+
+        /* ===== KHUNG LIÊN HỆ ===== */
+        .contact-menu {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            padding: 15px;
+            width: 260px;
+            display: none;
+            animation: slideUp 0.3s ease;
+            z-index: 9998;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .contact-menu button {
+            width: 100%;
+            margin: 6px 0;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #d01212;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+            .contact-menu button:hover {
+                background: #d01212;
+            }
+
+        /* ===== KHUNG THÔNG TIN ===== */
+        .contact-info {
+            display: none;
+            margin-top: 10px;
+            background: #f1f5ff;
+            border-radius: 10px;
+            padding: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .contact-info p {
+            margin: 6px 0;
+            font-size: 14px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .send-btn {
+            background: #d01212;
+            color: white;
+            border: none;
+            padding: 8px 0;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+        }
+        /* ---------- SECTION TITLE ---------- */
+        /* Đã loại bỏ text-align: center để sử dụng Flexbox */
+        .section-title {
+            font-weight: 700;
+            margin: 0; /* Xóa margin cũ */
+            font-size: 22px;
+            padding:40px;
+            /* Đã xóa CSS tạo gạch ngang tự động */
+        }
+        /* ===== SECTION TITLE MỚI CÓ GẠCH HAI BÊN ===== */
+        .section-title-lined {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            font-weight: 700;
+            font-size: 24px; /* Tăng kích thước chữ cho nổi bật */
+            color: #111;
+            padding: 40px 0;
+            margin: 0; /* Đặt margin 0 để kiểm soát khoảng cách */
+        }
+
+            /* Pseudo-element để tạo gạch ngang */
+            .section-title-lined::before,
+            .section-title-lined::after {
+                content: '';
+                flex: 1; /* Cho phép gạch ngang lấp đầy không gian trống */
+                border-bottom: 1px solid #ccc;
+                margin: 0 10px; /* Khoảng cách giữa gạch và chữ */
+            }
+        /* Container mới để căn chỉnh tiêu đề và đếm ngược */
+        .section-header-wrap {
+            display: flex;
+            align-items: center; /* Căn giữa theo chiều dọc */
+            justify-content: center; /* ĐÃ SỬA: Căn giữa toàn bộ khối (Đếm ngược + Tiêu đề) */
+            margin: 44px 0 24px; /* Giữ lại margin cũ của tiêu đề ở đây */
+            /* Padding cần được thêm vào container ngoài để căn lề */
+        }
+
+        /* ===== COUNTDOWN STYLES (CÙNG HÀNG VÀ BÊN TRÁI) ===== */
+        .countdown-container {
+            /* Xóa fixed position */
+            margin-right: 20px; /* Khoảng cách với tiêu đề */
+            display: flex; /* Dùng Flexbox để căn chỉnh icon và số */
+            align-items: center; /* Căn giữa theo chiều dọc */
+
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--danger); /* Màu đỏ */
+        }
+
+        #countdown-timer {
+            font-weight: 900;
+            font-size: 20px;
+            margin-left: 5px;
+        }
+
+        /* ---------- CARD SẢN PHẨM ---------- */
+        .product-card {
+            padding: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #eee;
+            background: #fff;
+            transition: transform .25s, box-shadow .25s;
+        }
+
+            .product-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            }
+
+            .product-card img {
+                width: 100%;
+                height: 210px;
+                object-fit: cover;
+                display: block;
+            }
+
+        .product-body {
+            padding: 10px 12px;
+            text-align: center;
+        }
+
+        .product-name {
+            font-size: 14px;
+            color: #111;
+            margin-bottom: 6px;
+            min-height: 36px;
+        }
+
+        .product-price {
+            color: var(--danger);
+            font-weight: 700;
+        }
+
+        /* ---------- FEEDBACK ---------- */
+        .feedback-area {
+            background: #f7f7f7;
+            padding: 40px 0;
+        }
+
+        .feedback-card {
+            border: 0;
+            padding: 18px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* ---------- VIDEO ---------- */
+        .video-player {
+            width: 100%;
+            height: 420px;
+            border-radius: 8px;
+            border: 0;
+            /* Đảm bảo video fill hết container của Bootstrap ratio */
+            object-fit: cover;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            border-top: 1px solid #ddd;
+            padding: 40px 50px;
+            background: #fff;
+            color: #111;
+        }
+
+        .footer-logo {
+            width: 100px;
+            margin-bottom: 10px;
+        }
+
+        .footer-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .footer a {
+            color: #111;
+            text-decoration: none;
+        }
+
+            .footer a:hover {
+                text-decoration: underline;
+            }
+
+        .social a {
+            display: inline-block;
+            width: 34px;
+            height: 34px;
+            border: 1px solid #111;
+            text-align: center;
+            line-height: 34px;
+            border-radius: 6px;
+            margin-right: 8px;
+            color: #111;
+        }
+
+        /* Màu hover cho mục con */
+        .dropdown-menu .dropdown-item:hover {
+            background-color: #f7c948; /* vàng nhạt */
+            color: #000 !important;
+        }
+
+        /* Khi hover vào mục cha, tự mở menu con */
+        .hover-dropdown:hover .dropdown-menu {
+            display: block;
+            margin-top: 0;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Hiệu ứng mượt khi sổ xuống */
+        .dropdown-menu {
+            display: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Khi hover, chữ menu cha đổi màu vàng */
+        .hover-dropdown:hover > a.nav-link {
+            color: #f7c948 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER TRÊN: LOGO GIỮA + SEARCH + ICONS ===== -->
+    <header class="top-header">
+        <div class="brand">HNN2T<span class="sub">Jewelry store</span></div>
+
+        <div class="header-right">
+            <div class="search-input">
+                <input type="text" placeholder="Tìm sản phẩm...">
+                <button aria-label="Tìm"><i class="bi bi-search"></i></button>
+            </div>
+            <a href="../Lienhe/taikhoan .html"><i class="bi bi-person-circle" title="Đăng nhập"></i></a>
+            <i class="bi bi-bag" title="Giỏ hàng"></i>
+        </div>
+    </header>
+
+
+    <!-- ===== NAVBAR MENU GIỮA ===== -->
+    <nav class="main-nav navbar navbar-expand-lg">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
+                <span class="navbar-toggler-icon"><i class="bi bi-list"></i></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-center" id="mainMenu">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../1.Landingpage/landingpage.html">Trang chủ</a>
+                    </li>
+
+                    <!-- ===== MỤC BỘ SƯU TẬP CÓ MENU CON ===== -->
+                    <li class="nav-item dropdown hover-dropdown">
+                        <a class="nav-link dropdown-toggle" href="../Bosuutap/bosuutap.html" id="bosuutapDropdown">
+                            Bộ sưu tập
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="bosuutapDropdown">
+                            <li><a class="dropdown-item" href="../Bosuutap/VÒNG-LẮC.html">VÒNG LẮC</a></li>
+                            <li><a class="dropdown-item" href="../Bosuutap/NHẪN.html">NHẪN</a></li>
+                            <li><a class="dropdown-item" href="../Bosuutap/DÂY CHUYỀN.html">DÂY CHUYỀN</a></li>
+                            <li><a class="dropdown-item" href="../Bosuutap/BÔNG TAI.html">BÔNG TAI</a></li>
+                            <li><a class="dropdown-item" href="../Bosuutap/CHARM PANDORA.html">CHARM PANDORA</a></li>
+                            <li><a class="dropdown-item" href="../Bosuutap/KHUYÊN XỎ.html">KHUYÊN XỎ</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Ưu đãi <span class="label-hot">HOT</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../Thongtin/thongtin.html">Thông tin</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../Tintuc/Main - TinTuc/TinTuc.html">Tin tức</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../Lienhe/lienhe.html">Liên hệ</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== BANNER SLIDER ===== -->
+
+    <div id="banner" class="carousel slide">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#banner" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#banner" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#banner" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item">
+                <img src="Banner-San-pham-moi-nhat-PC-chung.jpg" alt="Ảnh 1 " class="d-block w-100">
+            </div>
+            <div class="carousel-item  active">
+                <img src="sub_newth8_pc.jpg" class="d-block w-100" alt="Ảnh2 ">
+            </div>
+            <div class="carousel-item">
+                <img src="Banner-Top-san-pham-yeu-thich-PC.jpg" class="d-block w-100" alt="Ảnh3 ">
+            </div>
+
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#banner" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#banner" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <!-- ICON LIÊN HỆ -->
+    <div class="contact-icon" id="contactIcon">&#9742</div>
+
+    <!-- MENU LIÊN HỆ -->
+    <div class="contact-menu" id="contactMenu">
+        <button onclick="openFacebook()">Facebook</button>
+        <button onclick="showInfo('zalo')">Zalo</button>
+        <button onclick="showInfo('call')">Gọi tư vấn miễn phí</button>
+        <button onclick="showInfo('callback')">Yêu cầu gọi lại</button>
+
+        <!-- KHUNG THÔNG TIN ĐỘNG -->
+        <div class="contact-info" id="zaloInfo">
+            <p><strong>Số điện thoại:</strong> 0123 456 789</p>
+            <p><strong>Địa chỉ:</strong> 123 Đường ABC, TP.HCM</p>
+            <p> <img src="qr.gpg"> </p>
+        </div>
+
+        <div class="contact-info" id="callInfo">
+            <p>📞 Gọi ngay: <strong>0123 456 789</strong></p>
+            <p>Hoặc nhấn vào số để gọi trực tiếp trên di động.</p>
+        </div>
+
+        <div class="contact-info" id="callbackInfo">
+            <p><strong>Yêu cầu gọi lại:</strong></p>
+            <input type="text" placeholder="Họ và tên">
+            <input type="text" placeholder="Số điện thoại">
+            <button class="send-btn">Gửi yêu cầu</button>
+        </div>
+    </div>
+
+    <!-- ===== SẢN PHẨM NỔI BẬT (6) ===== -->
+    <section class="container">
+        <!-- Đã bỏ gạch ngang tự động, bạn có thể thêm thủ công như: --- SẢN PHẨM NỔI BẬT --- -->
+        <h3 class="section-title-lined text-center">SẢN PHẨM NỔI BẬT</h3>
+        <div class="row g-4">
+            <!-- Dùng vòng lặp: 6 thẻ -->
+            <div class="col-12 col-sm-6 col-lg-4">
+
+                <div class="product-card">
+                    <img src="Bong-tai-bac-nu-dinh-da-CZ-co-4-la-LILI_453329_1-400x400.jpg" alt="Sản phẩm 1">
+                    <div class="product-body">
+                        <div class="product-name">Dây chuyền mẫu A</div>
+                        <div class="product-price">1.023.000đ</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="product-card">
+                    <img src="Bong-tai-bac-Y-S925-nu-ma-bach-kim-dinh-da-CZ-hinh-trai-tim-LILI_991582_10-400x400.jpg" alt="Sản phẩm 2">
+                    <div class="product-body">
+                        <div class="product-name">Nhẫn mẫu B</div>
+                        <div class="product-price">1.475.000đ</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="product-card">
+                    <img src="Lac-tay-bac-nam-mat-xich-don-gian-ngau-Cuban-Saint-Laurent-Paris-LILI_746785_38-400x400.jpg" alt="Sản phẩm 3">
+                    <div class="product-body">
+                        <div class="product-name">Lắc chân mẫu C</div>
+                        <div class="product-price">1.014.000đ</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="product-card">
+                    <img src="Mat-day-chuyen-bac-nu-dinh-kim-cuong-Moissanite-tron-cach-dieu-LILI_413898_6-400x400.jpg" alt="Sản phẩm 4">
+                    <div class="product-body">
+                        <div class="product-name">Dây đôi mẫu D</div>
+                        <div class="product-price">2.098.000đ</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="product-card">
+                    <img src="Nhan-bac-nu-dinh-kim-cuong-Moissanite-Aidan-LILI_335168_1-400x400.jpg" alt="Sản phẩm 5">
+                    <div class="product-body">
+                        <div class="product-name">Bông tai mẫu E</div>
+                        <div class="product-price">780.000đ</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="product-card">
+                    <img src="Nhan-bac-ma-vang-Cay-o-liu-LILI_114577-05-400x400.jpg" alt="Sản phẩm 6">
+                    <div class="product-body">
+                        <div class="product-name">Vòng tay mẫu F</div>
+                        <div class="product-price">650.000đ</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER FULL WIDTH (ĐÃ SỬA) -->
+    <section class="banner mt-3">
+        <!-- Nội dung có thể đặt trong container để giữ lề -->
+        <div class="container">
+            <!-- Thêm nội dung nếu cần, ví dụ: <h2 style="color: white; text-align: center;">Khuyến Mãi Lớn</h2> -->
+        </div>
+    </section>
+
+    <!-- ===== SẢN PHẨM ƯU ĐÃI (6) - KHU VỰC CHÍNH ===== -->
+    <section class="container position-relative" id="promotionSection">
+
+        <!-- ĐÃ SỬA: Bọc bộ đếm ngược và tiêu đề trong một div để căn chỉnh Flexbox -->
+        <div class="section-header-wrap">
+            <!-- COUNTDOWN - Cùng hàng góc trái -->
+            <div class="countdown-container" id="countdownContainer">
+                <i class="bi bi-lightning-fill"></i> SĂN SALE CÒN:
+                <span id="countdown-timer"></span>
+            </div>
+
+            <!-- TIÊU ĐỀ -->
+            <h3 class="section-title"> SẢN PHẨM ƯU ĐÃI </h3>
+        </div>
+
+        <div class="row g-4">
+            <!-- 6 sản phẩm mẫu ưu đãi -->
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="product-card">
+                    <img src="Nhan-cap-doi-bac-dinh-kim-cuong-Moissanite-Layla-LILI_054884_1-400x400.jpg" alt="Ưu đãi 1">
+                    <div class="product-body">
+                        <div class="product-name">Sản phẩm ưu đãi 1</div>
+                        <div class="product-price">Giảm còn 250.000đ</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="product-card">
+                    <img src="Nhan-doi-bac-tron-khac-ten-chu-theo-yeu-cau-Couple-BFF-Amour-LILI_196429_30-400x400.jpg" alt="Ưu đãi 2">
+                    <div class="product-body">
+                        <div class="product-name">Sản phẩm ưu đãi 2</div>
+                        <div class="product-price">Giảm còn 199.000đ</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="product-card">
+                    <img src="Nhan-doi-bac-hiep-si-va-cong-chua-dinh-da-CZ-LILI_819229_1-400x400.jpg" alt="Ưu đãi 3">
+                    <div class="product-body">
+                        <div class="product-name">Sản phẩm ưu đãi 3</div>
+                        <div class="product-price">Giảm còn 420.000đ</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="product-card">
+                    <img src="Lac-tay-bac-cap-doi-tinh-yeu-Forever-Love-LILI_986852_11-400x400.jpg" alt="Ưu đãi 4">
+                    <div class="product-body">
+                        <div class="product-name">Sản phẩm ưu đãi 4</div>
+                        <div class="product-price">Giảm còn 310.000đ</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="product-card">
+                    <img src="Lac-tay-bac-cap-doi-tinh-yeu-tinh-ban-vinh-cuu-Forever-LILI_818622_1-400x400.jpg" alt="Ưu đãi 5">
+                    <div class="product-body">
+                        <div class="product-name">Sản phẩm ưu đãi 5</div>
+                        <div class="product-price">Giảm còn 289.000đ</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="product-card ">
+                    <img src="Lac-tay-bac-cap-doi-hinh-phi-hanh-gia-Planet-LILI_919238_1-400x400.jpg" alt="Ưu đãi 6">
+                    <div class="product-body">
+                        <div class="product-name">Sản phẩm ưu đãi 6</div>
+                        <div class="product-price">Giảm còn 199.000đ</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEEDBACK (3 REVIEW) ===== -->
+    <section class="feedback-area">
+        <div class="container">
+            <!-- Đã bỏ gạch ngang tự động, bạn có thể thêm thủ công như: --- KHÁCH HÀNG NÓI GÌ --- -->
+            <h3 class="section-title-lined text-center">KHÁCH HÀNG NÓI GÌ</h3>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card feedback-card">
+                        <div class="card-body">
+                            <p>"Sản phẩm đẹp hơn mong đợi, giao hàng rất nhanh."</p>
+                            <strong>- Nguyễn A</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card feedback-card">
+                        <div class="card-body">
+                            <p>"Chất lượng tốt, nhân viên tư vấn nhiệt tình."</p>
+                            <strong>- Trần B</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card feedback-card">
+                        <div class="card-body">
+                            <p>"Đóng gói rất cẩn thận, sẽ ủng hộ lần sau."</p>
+                            <strong>- Lê C</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== TIN TỨC & SỰ KIỆN ===== -->
+    <section class="container my-5">
+        <!-- Đã bỏ gạch ngang tự động, bạn có thể thêm thủ công như: --- TIN TỨC & SỰ KIỆN --- -->
+        <h3 class="section-title-lined text-center">TIN TỨC &amp; SỰ KIỆN</h3>
+        <div class="row g-4">
+            <!-- Bài viết 1 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100">
+                    <img src="Day-chuyen-bac-nu-phong-cach-co-trang-CZ-LILI_831944_1.jpg" class="card-img-top" alt="Tin tức 1">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            19 Cách Chọn Mua Dây Chuyền, Vòng Cổ Phù Hợp Cho Nữ
+                        </h5>
+                        <p class="card-text text-muted">Ngày đăng: 01/11/2025</p>
+                        <p class="card-text">Tóm tắt nội dung ngắn gọn của bài viết số 1…</p>
+                        <a href="#" class="btn btn-outline-primary btn-sm">Xem thêm</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Bài viết 2 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100">
+                    <img src="Lac-tay-bac-nu-dinh-da-CZ-tho-ngam-trang-LILI_722163_3.jpg" class="card-img-top" alt="Tin tức 2">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            17 cách chọn mua vòng tay, lắc tay phù hợp cho nữ
+                        </h5>
+                        <p class="card-text text-muted">Ngày đăng: 28/10/2025</p>
+                        <p class="card-text">Tóm tắt nội dung ngắn gọn của bài viết số 2…</p>
+                        <a href="#" class="btn btn-outline-primary btn-sm">Xem thêm</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Bài viết 3 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100">
+                    <img src="Nhan-doi-bac-hiep-si-va-cong-chua-dinh-da-CZ-LILI_819229_1.jpg" class="card-img-top" alt="Tin tức 3">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            15 cách phân biệt, kiểm tra bạc thật, bạc giả đơn giản, hiệu quả
+                        </h5>
+                        <p class="card-text text-muted">Ngày đăng: 25/10/2025</p>
+                        <p class="card-text">Tóm tắt nội dung ngắn gọn của bài viết số 3…</p>
+                        <a href="#" class="btn btn-outline-primary btn-sm">Xem thêm</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VIDEO FILE CỤC BỘ ===== -->
+    <section class="container my-5 text-center">
+        <!-- Đã bỏ gạch ngang tự động, bạn có thể thêm thủ công như: --- VIDEO GIỚI THIỆU --- -->
+        <h3 class="section-title-lined text-center">VIDEO GIỚI THIỆU</h3>
+        <div class="ratio ratio-16x9 mx-auto" style="max-width:1100px;">
+            <!-- ĐÃ THAY ĐỔI: Sử dụng thẻ <video> để nhúng file cục bộ. -->
+            <!-- Vui lòng thay 'videoplayback.mp4' bằng đường dẫn đến file video của bạn. -->
+            <video class="video-player"
+                   controls
+                   autoplay>
+                <source src="videoplayback.mp4" type="video/mp4">
+                <!-- Thêm các định dạng khác nếu có để đảm bảo tương thích trình duyệt (ví dụ: .webm) -->
+                <!-- <source src="video-gioi-thieu.webm" type="video/webm"> -->
+                Trình duyệt của bạn không hỗ trợ thẻ video HTML5.
+            </video>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER GIỐNG LILI ===== -->
+    <footer>
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-3">
+                    <img src="unnamed (1).jpg" alt="logo" class="footer-logo">
+                    <p>📞 0368.860.660 (chính)</p>
+                    <p>📞 0388.468.620 (phụ)</p>
+                    <p>📧 Tkw-nhom4@gmail.com</p>
+                    <p>📍 140 Lê Trọng Tấn, Tây Thạnh, Tân Phú, Thành phố Hồ Chí Minh 700000, Việt Nam</p>
+                    <p>🕒 Thứ 2 - CN: 8h00 - 24h00</p>
+
+                    <div class="social mt-2">
+                        <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" title="TikTok"><i class="bi bi-tiktok"></i></a>
+                        <a href="#" title="YouTube"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2">
+                    <div class="footer-title">DỊCH VỤ KHÁCH HÀNG</div>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Điều khoản và điều kiện</a></li>
+                        <li><a href="#">Chính sách trả hàng</a></li>
+                        <li><a href="#">Chính sách giao hàng</a></li>
+                        <li><a href="#">Quyền riêng tư</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2">
+                    <div class="footer-title">CẨM NANG SỬ DỤNG</div>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Tại sao chọn bạc cao cấp?</a></li>
+                        <li><a href="#">Cách làm trắng bạc</a></li>
+                        <li><a href="#">Phân biệt S925, S999</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2">
+                    <div class="footer-title">THÔNG TIN CHUNG</div>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Tin trang sức</a></li>
+                        <li><a href="#">Quyền lợi thành viên</a></li>
+                        <li><a href="#">Liên hệ</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3">
+                    <div class="footer-title">Ý KIẾN ĐÓNG GÓP</div>
+                    <p>HNN2T luôn mong nhận ý kiến đóng góp để nâng cấp dịch vụ và sản phẩm.</p>
+                    <button class="btn btn-outline-dark btn-sm">GỬI Ý KIẾN</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JS CHO CÁC CHỨC NĂNG KHÁC -->
+    <script>
+        const contactIcon = document.getElementById("contactIcon");
+        const contactMenu = document.getElementById("contactMenu");
+        const infoBoxes = document.querySelectorAll(".contact-info");
+
+        // Mở/đóng menu khi bấm icon
+        contactIcon.onclick = () => {
+            contactMenu.style.display =
+                contactMenu.style.display === "block" ? "none" : "block";
+        };
+
+        // Ẩn menu khi click ra ngoài
+        document.addEventListener("click", (e) => {
+            if (!contactMenu.contains(e.target) && !contactIcon.contains(e.target)) {
+                contactMenu.style.display = "none";
+                infoBoxes.forEach(box => box.style.display = "none");
+            }
+        });
+
+        // Mở link Facebook
+        function openFacebook() {
+            window.open("https://www.facebook.com/share/17o4VynWAo/?mibextid=wwXIfr", "_blank");
+        }
+
+        // Hiện nội dung từng mục
+        function showInfo(type) {
+            infoBoxes.forEach(box => box.style.display = "none");
+            if (type === "zalo") document.getElementById("zaloInfo").style.display = "block";
+            if (type === "call") document.getElementById("callInfo").style.display = "block";
+            if (type === "callback") document.getElementById("callbackInfo").style.display = "block";
+        }
+
+        // =======================================================
+        // CODE ĐẾM NGƯỢC - ĐƠN GIẢN VÀ CHỈ CÒN LẠI LOGIC CHÍNH
+        // =======================================================
+
+        // Hàm tự gọi để khởi tạo bộ đếm
+        (function () {
+            // Thiết lập thời gian kết thúc: Hiện tại + 30 phút
+            const END_TIME = new Date().getTime() + 30 * 60 * 1000;
+            const timer = document.getElementById('countdown-timer');
+
+            // Hàm làm tròn số thành 2 chữ số (vd: 5 -> "05")
+            const pad = num => String(num).padStart(2, '0');
+
+            const updateTimer = () => {
+                let distance = END_TIME - new Date().getTime();
+
+                if (distance > 0) {
+                    // Dùng toán tử bitwise (| 0) để làm tròn thay cho Math.floor
+                    let hours = (distance / 36e5) | 0; // 36e5 = 1000 * 60 * 60
+                    let minutes = (distance % 36e5) / 6e4 | 0; // 6e4 = 1000 * 60
+                    let seconds = (distance % 6e4) / 1e3 | 0; // 1e3 = 1000
+
+                    // Hiển thị ra màn hình
+                    timer.innerHTML = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+                } else {
+                    // Khi hết giờ
+                    timer.innerHTML = "ĐÃ KẾT THÚC";
+                    document.getElementById('countdownContainer').style.display = 'none';
+                }
+            };
+
+            updateTimer();
+            // Lưu ID của interval để có thể xóa nếu cần (mặc dù bạn không yêu cầu, nhưng là best practice)
+            const intervalId = setInterval(updateTimer, 1000);
+        })();
+    </script>
+</body>
+</html>

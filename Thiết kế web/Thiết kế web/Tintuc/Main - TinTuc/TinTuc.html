@@ -1,0 +1,543 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tin tức - Trang sức LiLi</title>
+    <link rel="icon" type="image/png" href="./images/logo-lili.png" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="./css/bootstrap.css" rel="stylesheet" type="text/css" />
+    <link href="./css/TinTuc.css" rel="stylesheet" type="text/css" />
+    <style>
+        /* ---------- HEADER TRÊN (logo giữa, tìm kiếm + icon phải) ---------- */
+        /* ---------- CHUNG ---------- */
+        :root {
+            --accent: #22a43c;
+            --muted: #777;
+            --danger: #d10000;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff;
+            color: #111;
+        }
+
+        /* ---------- HEADER TRÊN (logo giữa, tìm kiếm + icon phải) ---------- */
+        .top-header {
+            position: relative;
+            padding: 12px 40px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+
+            .brand .sub {
+                font-style: italic;
+                color: gray;
+                font-weight: 400;
+                font-size: 16px;
+                margin-left: 8px;
+            }
+
+        /* area chứa search + icons đặt chế độ absolute để hiển thị ở bên phải */
+        .header-right {
+            position: absolute;
+            right: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-input {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            overflow: hidden;
+            /* Đảm bảo chiều cao tối thiểu cho toàn bộ khung tìm kiếm */
+            height: 24px;
+        }
+
+            .search-input input {
+                border: 0;
+                font-size: 13px; /* Giảm cỡ chữ */
+                /* Giữ padding nhỏ để chữ không chạm viền */
+                padding: 1px 6px;
+                width: 220px;
+                outline: none;
+                /* Chiều cao tối đa bằng khung cha */
+                height: 100%;
+            }
+
+            .search-input button {
+                background: red;
+                color: #fff;
+                border: 0;
+                cursor: pointer;
+                /* Chiều cao tối đa bằng khung cha */
+                height: 100%;
+                /* Dùng flex để căn giữa icon */
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0 6px;
+            }
+
+                /* Điều chỉnh kích thước icon */
+                .search-input button .bi {
+                    font-size: 14px;
+                    margin: 0;
+                    display: block;
+                }
+
+
+        .header-right .bi {
+            font-size: 22px; /* Đã đặt lại kích thước icon ở đây */
+            cursor: pointer;
+            margin-left: 6px;
+            color: #222;
+        }
+
+        /* ---------- NAVBAR (menu) ---------- */
+        /* NAVBAR */
+        .main-nav {
+            border-bottom: 1px solid #ddd;
+            background: #fff;
+        }
+
+            .main-nav .nav-link {
+                text-transform: uppercase;
+                font-weight: 700;
+                color: #222 !important;
+                padding: 16px 12px;
+            }
+
+
+                /* Màu hover cho mục con */
+                .main-nav .nav-link:hover,
+                .main-nav .nav-item:hover > .nav-link {
+                    color: #f7c948 !important; /* vàng */
+                }
+
+        .dropdown-menu .dropdown-item {
+            font-weight: 600;
+        }
+
+            .dropdown-menu .dropdown-item:hover {
+                background-color: #f7c948;
+                color: #000 !important;
+            }
+
+        /* Khi hover vào mục cha, tự mở menu con */
+        .hover-dropdown:hover .dropdown-menu {
+            display: block;
+            margin-top: 0;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Hiệu ứng mượt khi sổ xuống */
+        .dropdown-menu {
+            display: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Khi hover, chữ menu cha đổi màu vàng */
+        .hover-dropdown:hover > a.nav-link {
+            color: #f7c948 !important;
+        }
+
+        .label-hot {
+            display: inline-block;
+            background: #ffeb3b;
+            color: #d32f2f;
+            font-weight: 800;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+
+
+        /* ---------- BANNER FULL WIDTH ---------- */
+        .banner {
+            /* Ảnh nền full width */
+            background-image: url("Screenshot 2025-11-04 144916.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            /* Chiều cao cố định */
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            border-top: 1px solid #ddd;
+            padding: 40px 50px;
+            background: #fff;
+            color: #111;
+        }
+
+        .footer-logo {
+            width: 100px;
+            margin-bottom: 10px;
+        }
+
+        .footer-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .footer a {
+            color: #111;
+            text-decoration: none;
+        }
+
+            .footer a:hover {
+                text-decoration: underline;
+            }
+
+        .social a {
+            display: inline-block;
+            width: 34px;
+            height: 34px;
+            border: 1px solid #111;
+            text-align: center;
+            line-height: 34px;
+            border-radius: 6px;
+            margin-right: 8px;
+            color: #111;
+        }
+
+        .section-title {
+            font-weight: 700;
+            margin: 0; /* Xóa margin cũ */
+            font-size: 22px;
+            padding: 40px;
+            /* Đã xóa CSS tạo gạch ngang tự động */
+        }
+
+        /* ===== SECTION TITLE MỚI CÓ GẠCH HAI BÊN ===== */
+        .section-title-lined {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            font-weight: 700;
+            font-size: 24px;
+            color: #111;
+            padding: 40px 0;
+            margin: 0;
+        }
+
+            .section-title-lined::before,
+            .section-title-lined::after {
+                content: '';
+                flex: 1;
+                border-bottom: 1px solid #ccc;
+                margin: 0 10px;
+            }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER TRÊN: LOGO GIỮA + SEARCH + ICONS ===== -->
+    <header class="top-header">
+        <div class="brand">HNN2T<span class="sub">Jewelry store</span></div>
+
+        <div class="header-right">
+            <!-- Thêm search input -->
+
+            <a href="../Lienhe/taikhoan .html"><i class="bi bi-person-circle" title="Đăng nhập"></i></a>
+            <i class="bi bi-bag" title="Giỏ hàng"></i>
+        </div>
+    </header>
+
+
+    <!-- ===== NAVBAR MENU GIỮA ===== -->
+    <nav class="main-nav navbar navbar-expand-lg">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
+                <span class="navbar-toggler-icon"><i class="bi bi-list"></i></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-center" id="mainMenu">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../1.Landingpage/landingpage.html">Trang chủ</a>
+                    </li>
+
+                    <!-- ===== MỤC BỘ SƯU TẬP CÓ MENU CON ===== -->
+                    <li class="nav-item dropdown hover-dropdown">
+                        <a class="nav-link dropdown-toggle" href="../../Bosuutap/bosuutap.html" id="bosuutapDropdown">
+                            Bộ sưu tập
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="bosuutapDropdown">
+                            <li><a class="dropdown-item" href="../../Bosuutap/ÒNG-LẮC.html">VÒNG LẮC</a></li>
+                            <li><a class="dropdown-item" href="../../Bosuutap/NHẪN.html">NHẪN</a></li>
+                            <li><a class="dropdown-item" href="../../Bosuutap/DÂY CHUYỀN.html">DÂY CHUYỀN</a></li>
+                            <li><a class="dropdown-item" href="../../Bosuutap/BÔNG TAI.html">BÔNG TAI</a></li>
+                            <li><a class="dropdown-item" href="../../Bosuutap/CHARM PANDORA.html">CHARM PANDORA</a></li>
+                            <li><a class="dropdown-item" href="../../Bosuutap/KHUYÊN XỎ.html">KHUYÊN XỎ</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Ưu đãi <span class="label-hot">HOT</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../Thongtin/thongtin.html">Thông tin</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../Tintuc/Main - TinTuc/TinTuc.html">Tin tức</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../Lienhe/lienhe.html">Liên hệ</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== BANNER SLIDER (Đồng bộ từ Landingpage.html) ===== -->
+
+    <div id="banner" class="carousel slide">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#banner" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#banner" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#banner" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item">
+                <img src="Banner-San-pham-moi-nhat-PC-chung.jpg" alt="Ảnh 1" class="d-block w-100">
+            </div>
+            <div class="carousel-item  active">
+                <img src="sub_newth8_pc.jpg" class="d-block w-100" alt="Ảnh 2">
+            </div>
+            <div class="carousel-item">
+                <img src="Banner-Top-san-pham-yeu-thich-PC.jpg" class="d-block w-100" alt="Ảnh 3">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#banner" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#banner" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+    <div class="container-fluid row g-4 my-2">
+        <h3 class="section-title-lined">TIN TỨC</h3>
+        <!-- Tin tức 1 -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <a href="../ChiTiet1/ChiTiet1.html" class="text-decoration-none text-dark">
+                    <img src="./Images/Day-chuyen-bac-nu-phong-cach-co-trang-CZ-LILI_831944_1.jpg" class="card-img-top" alt="Dây chuyền bạc nữ phong cách cổ trang">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">19 cách chọn mua dây chuyền, vòng cổ phù hợp cho nữ</h5>
+                        <p class="card-text text-secondary">Dây chuyền là một trong những món trang sức không thể thiếu trong tủ đồ của một phụ nữ...</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Tin tức 2 -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <a href="../ChiTiet2/ChiTiet2.html" class="text-decoration-none text-dark">
+                    <img src="./Images/Lac-tay-bac-nu-dinh-da-CZ-tho-ngam-trang-LILI_722163_3.jpg" class="card-img-top" alt="Lắc tay bạc nữ đính đá CZ">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">17 cách chọn mua vòng tay, lắc tay phù hợp cho nữ</h5>
+                        <p class="card-text text-secondary">Đối với phụ nữ, trang sức không chỉ là phụ kiện để làm đẹp mà còn thể hiện cá tính...</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Tin tức 3 -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <a href="../ChiTiet3/ChiTiet3.html" class="text-decoration-none text-dark">
+                    <img src="./Images/Nhan-doi-bac-hiep-si-va-cong-chua-dinh-da-CZ-LILI_819229_1.jpg" class="card-img-top" alt="Nhẫn đôi bạc hiệp sĩ và công chúa">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">15 cách phân biệt, kiểm tra bạc thật, bạc giả</h5>
+                        <p class="card-text text-secondary">Bạc là kim loại quý được sử dụng rộng rãi để làm trang sức, tuy nhiên bạc giả rất phổ biến...</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Tin tức 4 -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <a href="../ChiTiet4/ChiTiet4.html" class="text-decoration-none text-dark">
+                    <img src="./Images/Lac-tay-bac-nu-ma-bach-kim-dinh-pha-le-co-bon-la-LILI_612672_34.jpg"
+                         class="card-img-top"
+                         alt="Lắc tay bạc nữ mạ bạch kim đính pha lê cỏ bốn lá">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Bạc 925 Là Bạc Thật Hay Giả? Có Tốt Không?</h5>
+                        <p class="card-text text-secondary">
+                            Bạc là một trong những kim loại quý được sử dụng rộng rãi trong ngành trang sức...
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Tin tức 5 -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <a href="../ChiTiet5/ChiTiet5.html" class="text-decoration-none text-dark">
+                    <img src="./Images/Mat-day-chuyen-bac-nu-dinh-kim-cuong-Moissanite-tron-cach-dieu-LILI_413898_6.jpg"
+                         class="card-img-top"
+                         alt="Mặt dây chuyền bạc nữ đính kim cương Moissanite">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">
+                            Bạc Ta Hay Bạc 925 Đắt Hơn? Nên Lựa Chọn Bạc Ta Hay Bạc 925?
+                        </h5>
+                        <p class="card-text text-secondary">
+                            Bạc là kim loại quý được sử dụng rộng rãi trong nghệ thuật và trang sức. Vậy nên chọn loại nào?
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Tin tức 6 -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <a href="../ChiTiet6/ChiTiet6.html" class="text-decoration-none text-dark">
+                    <img src="./Images/Anh-hop-san-pham-LiLi-mac-dinh-31-3-2025-800x800-1.jpg"
+                         class="card-img-top"
+                         alt="Hộp sản phẩm trang sức LiLi">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">
+                            11 Cách Chọn Mua Trang Sức Làm Quà Tặng Phù Hợp Và Ý Nghĩa Cho Nữ
+                        </h5>
+                        <p class="card-text text-secondary">
+                            Chọn món quà trang sức phù hợp giúp thể hiện tình cảm và sự tinh tế của bạn.
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Tin tức 7 -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <a href="../ChiTiet7/ChiTiet7.html" class="text-decoration-none text-dark">
+                    <img src="./Images/Bong-tai-bac-Y-S925-nu-ma-bach-kim-dinh-da-CZ-hinh-trai-tim-LILI_991582_10.jpg"
+                         class="card-img-top"
+                         alt="Bông tai bạc Ý S925 đính đá CZ hình trái tim">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">
+                            15 Cách Chọn Mua Bông Tai, Khuyên Tai Phù Hợp Cho Nữ
+                        </h5>
+                        <p class="card-text text-secondary">
+                            Bông tai giúp tôn lên vẻ đẹp và phong cách riêng của mỗi người. Cùng tìm hiểu cách chọn nhé!
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Tin tức 8 -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <a href="../ChiTiet8/ChiTiet8.html" class="text-decoration-none text-dark">
+                    <img src="./Images/Nhan-bac-nu-dinh-kim-cuong-Moissanite-hinh-trai-tim-Lani-LILI_939178_1.jpg"
+                         class="card-img-top"
+                         alt="Nhẫn bạc nữ đính kim cương Moissanite hình trái tim">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">
+                            15 Cách Chọn Mua Nhẫn Phù Hợp Cho Nữ
+                        </h5>
+                        <p class="card-text text-secondary">
+                            Nhẫn là món trang sức mang ý nghĩa đặc biệt – vừa thời trang vừa tình cảm.
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-3">
+                    <img src="unnamed (1).jpg" alt="logo" class="footer-logo">
+                    <p>📞 0368.860.660 (chính)</p>
+                    <p>📞 0388.468.620 (phụ)</p>
+                    <p>📧 Contact@lili.vn</p>
+                    <p>📍 Biển Hồ 10A, Vinhomes Ocean Park, Gia Lâm, Hà Nội</p>
+                    <p>🕒 Thứ 2 - CN: 8h00 - 24h00</p>
+
+                    <div class="social mt-2">
+                        <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" title="TikTok"><i class="bi bi-tiktok"></i></a>
+                        <a href="#" title="YouTube"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2">
+                    <div class="footer-title">DỊCH VỤ KHÁCH HÀNG</div>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Điều khoản và điều kiện</a></li>
+                        <li><a href="#">Chính sách trả hàng</a></li>
+                        <li><a href="#">Chính sách giao hàng</a></li>
+                        <li><a href="#">Quyền riêng tư</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2">
+                    <div class="footer-title">CẨM NANG SỬ DỤNG</div>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Tại sao chọn bạc cao cấp?</a></li>
+                        <li><a href="#">Cách làm trắng bạc</a></li>
+                        <li><a href="#">Phân biệt S925, S999</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2">
+                    <div class="footer-title">THÔNG TIN CHUNG</div>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Tin trang sức</a></li>
+                        <li><a href="#">Quyền lợi thành viên</a></li>
+                        <li><a href="#">Liên hệ</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3">
+                    <div class="footer-title">Ý KIẾN ĐÓNG GÓP</div>
+                    <p>Lili luôn mong nhận ý kiến đóng góp để nâng cấp dịch vụ và sản phẩm.</p>
+                    <button class="btn btn-outline-dark btn-sm">GỬI Ý KIẾN</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/TinTuc.js"></script>
+    <script src="./js/bootstrap.js"></script>
+</body>
+</html>

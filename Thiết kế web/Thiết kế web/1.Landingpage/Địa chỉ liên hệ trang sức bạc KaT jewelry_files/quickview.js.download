@@ -1,0 +1,202 @@
+function setButtonNavQuickview() {
+	$("#quickview-nav-button a").hide(), $("#quickview-nav-button a").attr("data-index", "");
+	var i = $(currentLinkQuickView).closest(".slide").find("a.quick-view");
+	if (i.length > 0) {
+		for (var e = 0, t = 0; t < i.length; t++) if ($(i[t]).data("handle") == $(currentLinkQuickView).data("handle")) {
+			e = t;
+			break;
+		}
+		e < i.length - 1 && ($("#quickview-nav-button .btn-next-product").show(), $("#quickview-nav-button .btn-next-product").attr("data-index", e + 1)), 
+			e > 0 && ($("#quickview-nav-button .btn-previous-product").show(), $("#quickview-nav-button .btn-previous-product").attr("data-index", e - 1));
+	}
+	$("#quickview-nav-button a").click(function() {
+		$("#quickview-nav-button a").hide();
+		var i = parseInt($(this).data("index"));
+		if (!isNaN(i) && i >= 0) {
+			var e = $(currentLinkQuickView).closest(".slide").find("a.quick-view");
+			e.length > 0 && i < e.length && $(e[i]).trigger("click");
+		}
+	});
+}
+
+function initQuickView() {
+	$(document).on("click", "#thumblist_quickview li", function() {
+		changeImageQuickView($(this).find("img:first-child"), ".product-featured-image-quickview"), 
+			$(this).parent().parent().find("li").removeClass("active"), $(this).addClass("active");
+	}), $(document).on("click", ".quick-view", function(i) {
+		if ($(".tooltip").remove(), $(window).width() > 1025) {
+			i.preventDefault();
+			var e = $(this).data("handle");
+			currentLinkQuickView = $(this), Bizweb.getProduct(e, function(i) {
+				var e = $("#quickview-modal").html();
+				$(".quick-view-product").html(e);
+				var t = $(".quick-view-product");
+				if (null != i.summary && "" != i.summary) var a = i.summary; else if (null != i.content) var a = i.content.replace(/(<([^>]+)>)/gi, ""); else var a = "";
+				var n = i.featured_image;
+				null == n && (n = "http://bizweb.dktcdn.net/thumb/grande/assets/themes_support/noimage.gif"), 
+					setButtonNavQuickview(), a = a.split(" ").splice(0, 60).join(" ") + "...", null != n && t.find(".view_full_size img").attr("src", n), 
+					i.price < 1 && i.variants.length < 2 ? (t.find(".price").html("Liên hệ"), t.find("del").html(""), 
+															t.find("#quick-view-product form").hide(), t.find(".prices").html('<span class="price h2">Liên hệ</span>'), 
+															t.find(".add_to_cart_detail span").html("Liên hệ"), t.find("form").addClass("hidden")) : (t.find("#quick-view-product form").show(), 
+																																					  t.find(".price").html(Bizweb.formatMoney(i.price, "{{amount_no_decimals_with_comma_separator}}₫"))),
+				t.find(".product-item").attr("id", "product-" + i.id), t.find(".qv-link").attr("href", i.url), 
+					t.find(".variants").attr("id", "product-actions-" + i.id), t.find(".variants select").attr("id", "product-select-" + i.id), 
+					t.find(".qwp-name").text(i.name), t.find(".qwp-name").attr("href", i.url), t.find(".review .shopify-product-reviews-badge").attr("data-id", i.id), 
+					i.vendor ? t.find(".brand").append("<b>Nhãn hiệu: </b>" + i.vendor) : t.find(".brand").append("<b>Nhãn hiệu: </b>Không có"), 
+					i.available ? "bizweb" == i.variants[0].inventory_management ? t.find(".inventory_quantity").text("Còn " + i.variants[0].inventory_quantity + " sản phẩm") : t.find(".inventory_quantity").text("Còn hàng") : t.find(".inventory_quantity").text("Hết hàng"), 
+					i.variants[0].sku ? t.find(".masp").text(i.variants[0].sku) : t.find(".masp").text("Chưa cập nhật"), 
+					t.find(".product-description").html(a), t.find(".product-description").append('<a href="' + i.url + '" class="view-more">Xem chi tiết</a>'), 
+					
+				i.compare_at_price_max > i.price ? (t.find(".old-price").html(Bizweb.formatMoney(i.compare_at_price_max, "{{amount_no_decimals_with_comma_separator}}₫")).show(), 
+													
+													t.find(".price").addClass("sale-price")) : (t.find(".old-price").html(""), t.find(".price").removeClass("sale-price")), 
+					i.available ? (quickViewVariantsSwatch(i, t), i.variants.length > 1 ? $("#quick-view-product form").show() : i.price < 1 ? $("#quick-view-product form").hide() : $("#quick-view-product form").show()) : (quickViewVariantsSwatch(i, t), 
+                t.find(".add_to_cart_detail").text("Hết hàng").addClass("disabled").attr("disabled", "disabled"), 
+                i.variants.length > 1 ? t.find("select, .dec, .inc, .variants label").show() : t.find("select, .dec, .inc, .variants label").hide()), 
+					t.find(".more_info_block .page-product-heading li:first, .more_info_block .tab-content section:first").addClass("active"), 
+					$("#quick-view-product").modal(), $(".view_scroll_spacer").removeClass("hidden"), 
+					loadQuickViewSlider(i, t), $(".quick-view").fadeIn(500), $(".quick-view .total-price").length > 0 && $(".quick-view input[name=quantity]").on("change", updatePricingQuickView), 
+					updatePricingQuickView(), $(".js-qty__adjust").on("click", function() {
+					var i = $(this), e = (i.data("id"), i.siblings(".js-qty__num")), t = parseInt(e.val().replace(/\D/g, "")), t = validateQty(t);
+					i.hasClass("js-qty__adjust--plus") ? t += 1 : (t -= 1, 1 >= t && (t = 1)), e.val(t), 
+						updatePricingQuickView();
+				}), $(".js-qty__num").on("change", function() {
+					updatePricingQuickView();
+				});
+            });
+				var t = document.querySelector(".quantity_wanted_p input");
+				return t.addEventListener("input", function() {
+					var i = this.value.match(/^\d+$/);
+					null === i && (this.value = ""), 0 == i && (this.value = 1);
+				}, !1), !1;
+			}
+															  })
+		}
+
+		function loadQuickViewSlider(e, t) {
+			productImage();
+			var a = $(".loading-imgquickview"), n = Bizweb.resizeImage(e.featured_image, "grande");
+			if (t.find(".quickview-featured-image").append('<a href="' + e.url + '"><img src="' + n + '" title="' + e.title + '"/><div style="height: 100%; width: 100%; top:0; left:0 z-index: 2000; position: absolute; display: none; background: url(' + window.loading_url + ') 50% 50% no-repeat;"></div></a>'), 
+				e.images.length > 1) {
+				var r = t.find(".more-view-wrapper ul");
+				for (i in e.images) {
+					var o = Bizweb.resizeImage(e.images[i], "grande"), d = (Bizweb.resizeImage(e.images[i], "compact"), 
+																			'<li><a href="javascript:void(0)" data-imageid="' + e.id + '"" data-zoom-image="' + o + '" ><img src="' + o + '" alt="Proimage" /></a></li>');
+					r.append(d);
+				}
+				r.find("a").click(function() {
+					var i = t.find("#product-featured-image-quickview");
+					i.attr("src") != $(this).attr("data-image") && (i.attr("src", $(this).attr("data-image")), 
+																	a.show(), i.load(function(i) {
+						a.hide(), $(this).unbind("load"), a.hide();
+					}));
+				}), r.owlCarousel({
+					navigation: !0,
+					items: 4,
+					margin: 10,
+					itemsDesktop: [ 1199, 4 ],
+					itemsDesktopSmall: [ 979, 3 ],
+					itemsTablet: [ 768, 3 ],
+					itemsTabletSmall: [ 540, 3 ],
+					itemsMobile: [ 360, 3 ]
+				}).css("visibility", "visible");
+			} else t.find(".quickview-more-views").remove(), t.find(".quickview-more-view-wrapper-jcarousel").remove();
+		}
+
+		function quickViewVariantsSwatch(i, e) {
+			var t = '<input type="hidden" name="id" value="' + i.id + '">';
+			if (e.find("form.variants").append(t), i.variants.length > 1) {
+				for (var a = 0; a < i.variants.length; a++) {
+					var n = i.variants[a], r = '<option value="' + n.id + '">' + n.title + "</option>";
+					e.find("form.variants > select").append(r);
+				}
+				var o = "product-select-" + i.id;
+				new Bizweb.OptionSelectors(o, {
+					product: i,
+					onVariantSelected: selectCallbackQuickView
+				}), 1 == i.options.length && e.find(".selector-wrapper:eq(0)").prepend("<label>" + i.options[0].name + "</label>");
+				for (var d = "", n = 0; n < i.options.length; n++) {
+					d += '<div class="swatch clearfix" data-option-index="' + n + '">', d += '<div class="header">' + i.options[n].name + ": </div>";
+					var c = !1;
+					/Color|Colour|Màu/i.test(i.options[n].name) && (c = !0);
+					for (var l = [], s = 0; s < i.variants.length; s++) {
+						var u = i.variants[s], v = u.options[n], p = convertVietnamese(v), m = "swatch-" + n + "-" + p;
+						l.indexOf(v) < 0 && (d += '<div data-value="' + v + '" class="swatch-element ' + (c ? "color " : " ") + p + (u.available ? " available " : " soldout ") + '">', 
+											 c && (d += '<div class="tooltip">' + v + "</div>"), d += '<input id="' + m + '" type="radio" name="option-' + n + '" value="' + v + '" ' + (0 == s ? " checked " : "") + (u.available, 
+                "") + " />", d += c ? '<label for="' + m + '" class="' + p + '" style="background-color: ' + p + ';"></label>' : '<label for="' + m + '">' + v + "</label>", 
+											 d += "</div>", u.available, l.push(v));
+					}
+					d += "</div>";
+				}
+				e.find("form.variants > select").after(d);
+				var f = [], h = [], w = [], k = [];
+				e.find(".swatch :radio").change(function() {
+					var i = $(this).closest(".swatch").attr("data-option-index"), e = $(this).val();
+					$(this).closest("form").find(".single-option-selector").eq(i).val(e).trigger("change");
+					for (var t = $(".quickview-product select[name=id]").val(), a = !1, n = 0; n < k.length; n++) if (k[n] == t) {
+						var r = parseInt($(".quickview-product input[name=quantity]").val()), o = h[n] * r, d = Bizweb.formatMoney(h[n], window.money_format), c = Bizweb.formatMoney(o, window.money_format);
+						$(".quickview-product .price").html();
+						$(".quickview-product .total-price span").html(c), $(".quickview-product .price").html(d), 
+							currency(), w[n] && $(".quickview-product .featured-image img").attr("src", w[n]);
+					}
+					for (var n = 0; n < f.length; n++) if (f[n] == t) var a = !0;
+					1 == a && ($(".quickview-product .btn-addToCart").attr("disabled", "disabled"), 
+							   $(".quickview-product .btn-addToCart").removeAttr("disabled"));
+				}), e.find("form.variants .selector-wrapper label").each(function(e, t) {
+					$(this).html(i.options[e].name);
+				});
+			} else {
+				e.find("form.variants > select").remove();
+				var g = '<input type="hidden" name="variantId" value="' + i.variants[0].id + '">';
+				e.find("form.variants").append(g);
+			}
+		}
+
+		function productImage() {
+			$("#thumblist").owlCarousel({
+				navigation: !0,
+				items: 4,
+				itemsDesktop: [ 1199, 4 ],
+				itemsDesktopSmall: [ 979, 4 ],
+				itemsTablet: [ 768, 4 ],
+				itemsTabletSmall: [ 540, 4 ],
+				itemsMobile: [ 360, 4 ]
+			}), $.prototype.fancybox && $("li:visible .fancybox, .fancybox.shown").fancybox({
+				hideOnContentClick: !0,
+				openEffect: "elastic",
+				closeEffect: "elastic"
+			});
+		}
+
+		function updatePricingQuickView() {}
+
+		function validate(i) {
+			var e = i || window.event, t = e.keyCode || e.which;
+			t = String.fromCharCode(t);
+			var a = /[0-9]|\./;
+			a.test(t) || (e.returnValue = !1, e.preventDefault && e.preventDefault());
+		}
+
+		initQuickView();
+
+		var product = {}, currentLinkQuickView = "", option1 = "", option2 = "";
+
+		$(document).on("click", ".quickview-close, #quick-view-product .quickview-overlay, .fancybox-overlay", function(i) {
+			$("#quick-view-product").fadeOut(0), awe.hidePopup(".loading"), $("#quick-view-product").modal("hide");
+		});
+
+		$(document).on("click", ".add_to_cart_detail", function(i) {
+			i.preventDefault(), $("#quick-view-product").modal("hide");
+			var e = $(this), t = e.parents("form");
+			$.ajax({
+				type: "POST",
+				url: "/cart/add.js",
+				async: !1,
+				data: t.serialize(),
+				dataType: "json",
+				error: addToCartFail,
+				beforeSend: function() {},
+				success: addToCartSuccess,
+				cache: !1
+			});
+		});

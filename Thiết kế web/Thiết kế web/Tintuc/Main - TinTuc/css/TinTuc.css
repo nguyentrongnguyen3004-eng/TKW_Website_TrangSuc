@@ -1,0 +1,55 @@
+﻿body {
+    font-family: "Roboto", sans-serif;
+    background: #fff;
+}
+
+/* Hiệu ứng card tin tức */
+.card {
+    transition: all 0.3s ease;
+    overflow: hidden;
+    border: 1px solid transparent; 
+    border-radius: 10px;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        border-color: #c0392b;
+        box-shadow: 0 6px 20px rgba(192, 57, 43, 0.25);
+    }
+
+/* Hình ảnh trong card */
+.card-img-top {
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+/* Tiêu đề và mô tả */
+.card-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    transition: color 0.3s ease;
+}
+
+.card:hover .card-title {
+    color: #c0392b;
+}
+
+/* Giới hạn mô tả chỉ hiển thị 3 dòng */
+.card-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+/* Liên kết bao quanh card */
+a.text-decoration-none.text-dark {
+    display: block;
+}

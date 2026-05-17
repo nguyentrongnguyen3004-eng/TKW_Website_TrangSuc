@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài Khoản</title>
+    <link rel="stylesheet" type="text/css" href="taikhoan.css">
+</head>
+<body>
+
+    <!-- Đã loại bỏ: <button id="accountBtn">Tài Khoản</button> -->
+    <!-- Lớp .modal sẽ được điều chỉnh trong CSS để luôn hiển thị -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeBtn">&times;</span>
+
+            <div class="tabs">
+                <button class="tab-btn active" id="login-tab-btn">Đăng nhập</button>
+                <button class="tab-btn" id="register-tab-btn">Đăng ký</button>
+            </div>
+
+            <!-- Form đăng nhập -->
+            <div id="login-form" class="form-container active">
+                <form id="loginForm">
+                    <input type="text" placeholder="Số điện thoại/Email" required>
+                    <input type="password" placeholder="Mật khẩu" required>
+                    <button type="submit" class="submit-btn">ĐĂNG NHẬP</button>
+                    <a href="#" class="forgot-password">Quên mật khẩu?</a>
+                </form>
+            </div>
+
+            <!-- Form đăng ký -->
+            <div id="register-form" class="form-container">
+                <form id="registerForm">
+                    <input type="text" placeholder="Họ tên" required>
+                    <input type="tel" placeholder="Số điện thoại" required>
+                    <input type="email" placeholder="Gmail" required>
+                    <!-- Sử dụng onfocus/onblur để placeholder hoạt động với type="date" -->
+                    <input type="text" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'" placeholder="Ngày sinh" required>
+                    <input type="password" placeholder="Mật khẩu" required>
+
+                    <p class="interest-title">Mẫu trang sức quan tâm</p>
+                    <div class="interest-options">
+                        <button type="button" class="interest-btn selected">Trang sức nữ</button>
+                        <button type="button" class="interest-btn">Trang sức nam</button>
+                    </div>
+
+                    <button type="submit" class="submit-btn">ĐĂNG KÝ</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thông báo hiện ra màn hình -->
+    <div id="screenMessage">Đăng ký tài khoản thành công!</div>
+
+    <script>
+        const modal = document.getElementById("authModal");
+        const closeBtn = document.getElementById("closeBtn");
+
+        // Đã loại bỏ: const accountBtn...
+
+        // Điều chỉnh logic nút đóng: thay vì đóng modal, nó sẽ ẩn form (vì form luôn hiển thị)
+        if (closeBtn) {
+            closeBtn.onclick = () => {
+                modal.style.display = "none";
+                console.log("Form đã được ẩn.");
+            };
+        }
+
+        // Đã loại bỏ: window.onclick (không cần đóng khi click ra ngoài nữa)
+
+        // Logic chuyển tab được giữ nguyên
+        const loginTabBtn = document.getElementById("login-tab-btn");
+        const registerTabBtn = document.getElementById("register-tab-btn");
+        const loginForm = document.getElementById("login-form");
+        const registerForm = document.getElementById("register-form");
+
+        if (loginTabBtn && registerTabBtn && loginForm && registerForm) {
+            loginTabBtn.onclick = () => {
+                loginTabBtn.classList.add("active");
+                registerTabBtn.classList.remove("active");
+                loginForm.classList.add("active");
+                registerForm.classList.remove("active");
+            };
+
+            registerTabBtn.onclick = () => {
+                registerTabBtn.classList.add("active");
+                loginTabBtn.classList.remove("active");
+                registerForm.classList.add("active");
+                loginForm.classList.remove("active");
+            };
+        }
+
+        // Chọn loại trang sức
+        const interestButtons = document.querySelectorAll(".interest-btn");
+        interestButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                interestButtons.forEach(b => b.classList.remove("selected"));
+                btn.classList.add("selected");
+            });
+        });
+
+        // Xử lý đăng ký (Ẩn form sau khi đăng ký thành công)
+        document.getElementById("registerForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            // Ẩn form sau khi đăng ký
+            modal.style.display = "none";
+
+            // Hiện thông báo ra màn hình
+            const msg = document.getElementById("screenMessage");
+            msg.style.display = "block";
+
+            // Tự động ẩn sau 3 giây
+            setTimeout(() => {
+                msg.style.display = "none";
+            }, 3000);
+        });
+
+        // Xử lý đăng nhập (Mô phỏng)
+        document.getElementById("loginForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            // Ẩn form sau khi đăng nhập thành công
+            modal.style.display = "none";
+
+            console.log("Đăng nhập thành công, ẩn form.");
+        });
+    </script>
+</body>
+</html>
